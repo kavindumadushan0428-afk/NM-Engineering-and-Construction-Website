@@ -8,7 +8,14 @@ export const metadata = pageMetadata(
   "Discuss your construction, house plan or renovation project with N&M Engineering. Request an online or in-person consultation in Kegalle.",
   "/book-consultation",
 );
-export default function Consultation() {
+export default async function Consultation({
+  searchParams,
+}: {
+  searchParams?: Promise<{ service?: string }>;
+}) {
+  const resolvedParams = searchParams ? await searchParams : undefined;
+  const initialService =
+    typeof resolvedParams?.service === "string" ? resolvedParams.service : "";
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero
@@ -55,6 +62,7 @@ export default function Consultation() {
             </div>
             <InquiryForm
               kind="consultation"
+              initialService={initialService}
               emailEnabled={Boolean(
                 process.env.RESEND_API_KEY && process.env.INQUIRY_FROM_EMAIL,
               )}

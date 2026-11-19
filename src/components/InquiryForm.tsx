@@ -13,9 +13,11 @@ import Arrow from "@/components/ui/Arrow";
 export default function InquiryForm({
   kind = "contact",
   emailEnabled = false,
+  initialService = "",
 }: {
   kind?: InquiryKind;
   emailEnabled?: boolean;
+  initialService?: string;
 }) {
   const [state, setState] = useState<
     "idle" | "sending" | "sent" | "draft" | "error"
@@ -24,6 +26,12 @@ export default function InquiryForm({
   const [draft, setDraft] = useState("");
   const statusRef = useRef<HTMLDivElement>(null);
   const keyRef = useRef("");
+  const matchedService =
+    services.find(
+      (s) =>
+        s.title.toLowerCase() === initialService.toLowerCase() ||
+        s.slug.toLowerCase() === initialService.toLowerCase(),
+    )?.title || "";
   const title =
     kind === "consultation"
       ? "Tell us about your project."
@@ -177,7 +185,7 @@ export default function InquiryForm({
                 id="service"
                 name="service"
                 required={kind === "consultation"}
-                defaultValue=""
+                defaultValue={matchedService}
               >
                 <option value="">Select a service</option>
                 {services.map((s) => (
@@ -271,7 +279,7 @@ export default function InquiryForm({
             {(state === "draft" || state === "error") && draft && (
               <div className="draft-actions">
                 <a
-                  className="button outline"
+                  className="button primary"
                   href={
                     "mailto:" +
                     company.email +
@@ -282,6 +290,18 @@ export default function InquiryForm({
                   }
                 >
                   Open email draft <Arrow size={14} />
+                </a>
+                <a
+                  className="button outline"
+                  href={
+                    company.whatsapp +
+                    "?text=" +
+                    encodeURIComponent(draft)
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Send via WhatsApp <Arrow diagonal size={14} />
                 </a>
                 <a className="text-link" href={company.phoneHref}>
                   Call N&M <Arrow size={14} />

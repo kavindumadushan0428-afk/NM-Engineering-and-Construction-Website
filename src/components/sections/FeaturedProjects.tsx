@@ -36,11 +36,27 @@ export default function FeaturedProjects() {
                     fill
                     sizes="(max-width: 767px) 100vw, 60vw"
                   />
+                  <div className="project-badges">
+                    <span
+                      className={
+                        "project-status-badge " +
+                        (p.status === "Completed"
+                          ? "is-completed"
+                          : "is-ongoing")
+                      }
+                    >
+                      <span className="status-dot" aria-hidden="true" />
+                      {p.status}
+                    </span>
+                  </div>
                   <div className="project-caption">
                     <p className="meta">
                       {p.location} / {p.category}
                     </p>
-                    <h3>{p.title}</h3>
+                    <h3>
+                      <span>{p.title}</span>
+                      <Arrow size={14} />
+                    </h3>
                   </div>
                 </Link>
               </ProjectDepth>
@@ -48,8 +64,8 @@ export default function FeaturedProjects() {
           ))}
         </div>
         <p className="portfolio-note">
-          Architectural imagery illustrates design direction. Explore the
-          portfolio for project details.
+          Explore our full portfolio of residential builds, structural extensions and
+          design projects across Kegalle and nearby areas.
         </p>
       </Container>
     </section>

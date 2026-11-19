@@ -13,6 +13,7 @@ const links = [
   { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
+  { href: "/vr-experience", label: "3D & VR" },
 ];
 
 export default function Navbar() {
@@ -273,6 +274,17 @@ export default function Navbar() {
               )}
             </Link>
           ))}
+          <Link
+            href="/book-consultation"
+            className="mobile-nav-link"
+            aria-current={active("/book-consultation") ? "page" : undefined}
+            onClick={(e) => handleNavClick(e, "/book-consultation")}
+          >
+            <span>Book consultation</span>
+            {active("/book-consultation") && (
+              <span className="mobile-active-dot" aria-hidden="true" />
+            )}
+          </Link>
         </nav>
         <Link
           href="/contact"

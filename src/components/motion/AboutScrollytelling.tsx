@@ -343,7 +343,31 @@ export default function AboutScrollytelling() {
                             }
                         }
 
-                        /* ── 4. CTA SECTION ── */
+                        /* ── 4. PROCESS STEPS SECTION ── */
+                        const processCards = main.querySelectorAll<HTMLElement>(".process-card");
+                        if (processCards.length > 0) {
+                            gsap.fromTo(
+                                processCards,
+                                { opacity: 0, y: isDesktop ? 32 : 16 },
+                                {
+                                    opacity: 1,
+                                    y: 0,
+                                    duration: 0.8,
+                                    stagger: 0.08,
+                                    ease: "power3.out",
+                                    scrollTrigger: {
+                                        trigger: main.querySelector(".process-grid") || processCards[0],
+                                        start: "top 86%",
+                                        once: true,
+                                    },
+                                    onComplete: () => {
+                                        gsap.set(processCards, { clearProps: "opacity,transform" });
+                                    },
+                                },
+                            );
+                        }
+
+                        /* ── 5. CTA SECTION ── */
                         const ctaSection = main.querySelector<HTMLElement>(".cta-section");
                         if (ctaSection) {
                             const ctaPanel = ctaSection.querySelector<HTMLElement>(".cta-panel");

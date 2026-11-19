@@ -4,7 +4,7 @@ import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import CTASection from "@/components/sections/CTASection";
 import AboutScrollytelling from "@/components/motion/AboutScrollytelling";
-import { values } from "@/lib/data";
+import { values, processSteps } from "@/lib/data";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "About us",
@@ -61,12 +61,40 @@ export default function About() {
       <section className="section principles-section">
         <Container>
           <p className="eyebrow">What you can expect</p>
+          <h2 className="section-heading">Core principles.</h2>
           <div className="values-grid">
             {values.map((v, i) => (
               <Reveal className="value-card" key={v.title}>
                 <span className="section-number">0{i + 1}</span>
-                <h2>{v.title}</h2>
+                <h3>{v.title}</h3>
                 <p>{v.description}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+      <section className="section">
+        <Container>
+          <div className="section-top">
+            <div>
+              <p className="eyebrow">How we work</p>
+              <h2 className="section-heading">
+                Five clear stages.
+                <br />
+                From sketch to handover.
+              </h2>
+            </div>
+            <p className="body-copy">
+              Every project follows a structured, transparent workflow so you can
+              plan budgets and decisions with complete confidence.
+            </p>
+          </div>
+          <div className="process-grid">
+            {processSteps.map((step) => (
+              <Reveal key={step.number} className="process-card">
+                <span className="process-number">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
               </Reveal>
             ))}
           </div>

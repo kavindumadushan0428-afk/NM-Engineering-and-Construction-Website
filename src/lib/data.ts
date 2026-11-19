@@ -7,9 +7,10 @@ export const projects = [
     status: "Completed",
     location: "Rambukkana",
     description:
-      "A contemporary tropical home designed around natural ventilation and comfort.",
+      "A contemporary tropical residence designed for cross-ventilation, shaded verandas, and year-round indoor-outdoor comfort.",
     image: "/Image/Projects/project-1.webp",
     category: "New Build",
+    scope: "Architectural Design & Full Construction",
   },
   {
     id: 2,
@@ -17,9 +18,10 @@ export const projects = [
     status: "Completed",
     location: "Kegalle",
     description:
-      "A practical two-storey family home designed to fit a compact plot.",
+      "A thoughtfully proportioned two-storey family home maximizing natural daylight and privacy on a compact residential plot.",
     image: "/Image/Projects/project-2.webp",
     category: "New Build",
+    scope: "House Plans, Structural Engineering & Build",
   },
   {
     id: 3,
@@ -27,39 +29,43 @@ export const projects = [
     status: "Ongoing",
     location: "Kegalle Area",
     description:
-      "A smart, space-efficient home designed around the family's lifestyle.",
+      "A space-efficient family layout built around practical daily circulation, open living areas, and long-term durability.",
     image: "/Image/Projects/project-3.webp",
     category: "New Build",
+    scope: "Custom Planning & On-Site Construction",
   },
   {
     id: 4,
-    title: "Hillside Expansion",
+    title: "Hillside Structural Extension",
     location: "Mawanella",
     category: "Renovation",
     status: "Ongoing",
     description:
-      "A hillside structural expansion integrating an elevated panoramic viewing deck with the existing framework.",
-    image: "/Image/Projects/project-1.webp",
+      "A carefully engineered structural expansion integrating an elevated viewing terrace and modernized living wing into an existing home.",
+    image: "/Image/Services/Renovation.webp",
+    scope: "Structural Reinforcement & Extension",
   },
   {
     id: 5,
-    title: "Luxury Estate Villa",
-    location: "Kandy",
+    title: "Courtyard Residence & Garden",
+    location: "Rambukkana",
     category: "Design & Build",
-    status: "Ongoing",
+    status: "Completed",
     description:
-      "An estate villa featuring expansive glass facades and an infinity edge pool.",
-    image: "/Image/Projects/project-2.webp",
+      "A private family residence where interior living spaces open seamlessly onto a landscaped courtyard and shaded perimeter garden.",
+    image: "/Image/Services/Landscaping.webp",
+    scope: "End-to-End Design, Build & Landscaping",
   },
   {
     id: 6,
-    title: "Urban Commercial Complex",
-    location: "Colombo",
-    category: "Commercial",
-    status: "Completed",
+    title: "Contemporary Family Villa",
+    location: "Kandy Road, Kegalle",
+    category: "Design & Build",
+    status: "Ongoing",
     description:
-      "A multi-story commercial hub designed around sustainability and smart energy management.",
-    image: "/Image/Projects/project-3.webp",
+      "An architectural residence planned with 3D spatial modeling and full BOQ cost control from initial foundation to roof structure.",
+    image: "/Image/Services/3D.webp",
+    scope: "3D Visualization, BOQ & Turnkey Build",
   },
 ];
 

@@ -97,6 +97,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
             </Reveal>
             <Reveal>
               <p className="service-introduction">{introductions[slug]}</p>
+              <p className="body-copy mt-4">{service.fullDesc}</p>
               <div className="scope-list">
                 {service.features.map((feature, i) => (
                   <div key={feature}>
@@ -104,6 +105,14 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                     <h3>{feature}</h3>
                   </div>
                 ))}
+              </div>
+              <div className="mt-8">
+                <Link
+                  href={`/book-consultation?service=${encodeURIComponent(service.title)}`}
+                  className="button primary"
+                >
+                  Request a {service.title} consultation <Arrow size={14} />
+                </Link>
               </div>
             </Reveal>
           </div>
