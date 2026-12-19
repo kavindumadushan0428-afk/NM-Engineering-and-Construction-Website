@@ -134,9 +134,12 @@ export default function ServiceDetail({ slug }: { slug: string }) {
         <section className="section">
           <Container>
             <div className="section-top">
-              <h2 className="section-heading">A different perspective.</h2>
+              <div>
+                <p className="eyebrow">Coming Soon</p>
+                <h2 className="section-heading">Immersive VR Walkthroughs.</h2>
+              </div>
               <Link href="/vr-experience" className="button outline">
-                Explore the house model
+                Learn about VR Experience <Arrow size={14} />
               </Link>
             </div>
           </Container>

@@ -114,7 +114,7 @@ export default function Home() {
                 home. Make confident decisions before work begins.
               </p>
               <Link href="/vr-experience" className="text-link">
-                Explore in 3D <Arrow size={14} />
+                VR Experience — Coming Soon <Arrow size={14} />
               </Link>
             </Reveal>
           </div>

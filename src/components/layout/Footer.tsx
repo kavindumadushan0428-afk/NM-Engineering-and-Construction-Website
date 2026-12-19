@@ -27,7 +27,7 @@ export default function Footer() {
             <h2>Explore</h2>
             <Link href="/about">About us</Link>
             <Link href="/projects">Our projects</Link>
-            <Link href="/vr-experience">3D & VR experience</Link>
+            <Link href="/vr-experience">VR Experience (Coming Soon)</Link>
             <Link href="/book-consultation">Book a consultation</Link>
           </div>
           <div>

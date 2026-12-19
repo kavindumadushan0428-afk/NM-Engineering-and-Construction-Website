@@ -13,7 +13,7 @@ const links = [
   { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/vr-experience", label: "3D & VR" },
+  { href: "/vr-experience", label: "VR Experience" },
 ];
 
 export default function Navbar() {

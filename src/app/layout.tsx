@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import VRComingSoonModal from "@/components/ui/VRComingSoonModal";
 import { company, siteUrl, description } from "@/lib/site";
 import "./globals.css";
 const geist = Geist({
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Navbar />
         {children}
         <Footer />
+        <VRComingSoonModal />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
