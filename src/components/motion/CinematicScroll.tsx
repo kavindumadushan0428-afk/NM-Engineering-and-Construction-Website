@@ -105,6 +105,86 @@ export default function CinematicScroll() {
             };
             main.addEventListener("focusin", revealFocused);
 
+            const hero = main.querySelector<HTMLElement>(
+              "[data-architecture-hero]",
+            );
+            if (hero) {
+              const fine = desktop && matchMedia("(pointer: fine)").matches;
+              if (fine) {
+                gsap.fromTo(
+                  hero.querySelector("img"),
+                  { scale: 1.02 },
+                  {
+                    scale: 1.14,
+                    yPercent: 6,
+                    ease: "none",
+                    scrollTrigger: {
+                      trigger: hero,
+                      start: "top top",
+                      end: "bottom top",
+                      scrub: 0.55,
+                    },
+                  },
+                );
+              }
+              const drawing =
+                main.querySelector<SVGSVGElement>("[data-elevation]");
+              if (drawing) {
+                gsap.fromTo(
+                  drawing.querySelectorAll("path"),
+                  { strokeDasharray: 1, strokeDashoffset: 1 },
+                  {
+                    strokeDashoffset: 0,
+                    stagger: 0.33,
+                    duration: 1,
+                    ease: "none",
+                    scrollTrigger: {
+                      trigger: drawing,
+                      start: "top 95%",
+                      end: "bottom 46%",
+                      scrub: 0.35,
+                    },
+                  },
+                );
+              }
+              main
+                .querySelectorAll<HTMLElement>("#process li")
+                .forEach((step) => {
+                  gsap.fromTo(
+                    step,
+                    { "--progress": 0 },
+                    {
+                      "--progress": 1,
+                      ease: "none",
+                      scrollTrigger: {
+                        trigger: step,
+                        start: "top 85%",
+                        end: "bottom 63%",
+                        scrub: 0.25,
+                      },
+                    },
+                  );
+                });
+              main
+                .querySelectorAll<HTMLElement>("[data-concept]")
+                .forEach((card, i) => {
+                  gsap.fromTo(
+                    card.querySelector("img"),
+                    { scale: 1.16, yPercent: fine ? -6 : 0 },
+                    {
+                      scale: fine ? 1.14 : 1,
+                      yPercent: fine ? 6 : 0,
+                      ease: "none",
+                      scrollTrigger: {
+                        trigger: card,
+                        start: "top bottom",
+                        end: fine ? "bottom top" : "center center",
+                        scrub: 0.4 + i * 0.1,
+                      },
+                    },
+                  );
+                });
+            }
             if (desktop) {
               // Move whole frames: image size, object-fit and crop stay untouched.
               main

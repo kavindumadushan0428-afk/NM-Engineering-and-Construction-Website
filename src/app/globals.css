@@ -1969,8 +1969,10 @@ main:focus {
 }
 
 .site-footer {
-  background: #fafafa;
-  color: #111;
+  background: #151515;
+  color: #fff;
+  --muted: #eee;
+  --line: #ffffff38;
   padding: 70px 0 28px;
   border-top: 1px solid #0000000c;
 }
@@ -1983,6 +1985,9 @@ main:focus {
 }
 
 .footer-logo {
+  background: white;
+  padding: 6px;
+  border-radius: 6px;
   display: inline-flex;
   margin-bottom: 20px;
 }
@@ -2003,21 +2008,21 @@ main:focus {
 }
 
 .footer-top p {
-  font-size: 12px;
-  color: #666;
+  font-size: 14px;
+  color: #ddd;
   line-height: 1.9;
   margin: 12px 0;
 }
 
 .footer-top>div>a:not(.footer-logo) {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   margin-bottom: 14px;
   overflow-wrap: anywhere;
 }
 
-.footer-top a:hover {
-  color: var(--brand);
+.site-footer a:hover {
+  color: #ff8585;
 }
 
 .social-links {
@@ -2044,8 +2049,29 @@ main:focus {
   display: flex;
   justify-content: space-between;
   gap: 25px;
-  font-size: 10px;
-  color: #666;
+  font-size: 13px;
+  color: #ddd;
+}
+
+header.site-header {
+  top: 0;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  pointer-events: auto;
+}
+header.site-header .nav-shell {
+  width: 100%;
+  max-width: 1120px;
+  height: 79px;
+  max-height: none;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+header.site-header .nav-cta {border-radius: 6px}
+@media(max-width:800px){
+  header.site-header .nav-shell {height:67px}
 }
 
 .footer-bottom>div {

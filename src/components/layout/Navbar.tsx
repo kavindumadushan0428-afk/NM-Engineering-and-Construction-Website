@@ -13,7 +13,8 @@ const links = [
   { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/vr-experience", label: "VR Experience" },
+  { href: "/#process", label: "Process" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -193,11 +194,11 @@ export default function Navbar() {
         {/* Right: Compact Rounded CTA Pill Navigating to /contact & Mobile Menu Toggle */}
         <div className="nav-actions">
           <Link
-            href="/contact"
+            href="/book-consultation"
             className="button primary nav-cta"
-            onClick={(e) => handleNavClick(e, "/contact")}
+            onClick={(e) => handleNavClick(e, "/book-consultation")}
           >
-            Let’s talk <Arrow diagonal />
+            Start a project <Arrow diagonal />
           </Link>
           <button
             type="button"
