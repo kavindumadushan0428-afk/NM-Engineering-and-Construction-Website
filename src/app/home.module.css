@@ -51,9 +51,8 @@
   overflow: clip;
   color: white;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: 1fr;
   align-items: center;
-  gap: 42px;
   min-height: 100svh;
   padding-block: calc(60px + var(--hero-nav-height))
     max(30px, env(safe-area-inset-bottom));
@@ -118,11 +117,7 @@
   max-width: 50ch;
 }
 .actions,
-.call,
-.heroBase,
-.heroBase a,
-.views,
-.counter {
+.call {
   display: flex;
   align-items: center;
 }
@@ -148,65 +143,6 @@
 }
 .call:hover {
   background: var(--carbon);
-}
-.heroBase {
-  width: var(--site-width);
-  margin: auto;
-  justify-content: space-between;
-  border-top: 1px solid #fff5;
-  padding-top: 20px;
-  gap: 12px;
-  text-shadow: 0 1px 5px #000;
-}
-.heroBase a,
-.views {
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  min-height: 44px;
-}
-.heroBase a svg {
-  font-size: 18px;
-  transition: translate 0.3s;
-}
-.heroBase a:hover svg {
-  translate: 0 4px;
-}
-.views button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #fffa;
-  border-radius: 50%;
-  font-size: 20px;
-  transition:
-    background 0.3s,
-    color 0.3s;
-}
-.views button:hover {
-  background: white;
-  color: var(--carbon);
-}
-.counter {
-  gap: 14px;
-  font-variant-numeric: tabular-nums;
-  font-size: 12px;
-  margin: 0 16px;
-}
-.counter i {
-  width: clamp(70px, 7vw, 115px);
-  height: 2px;
-  background: #ffffff55;
-}
-.counter i:before {
-  content: "";
-  display: block;
-  width: calc(100% / 3);
-  height: 100%;
-  background: white;
-  translate: calc(var(--index) * 100%) 0;
-  transition: translate 0.65s var(--ease);
 }
 .projects {
   background: var(--carbon);
@@ -446,9 +382,8 @@
 @media (max-width: 640px) {
   .hero {
     align-items: end;
-    gap: clamp(32px, 7svh, 78px);
     padding: calc(var(--hero-nav-height) + 56px) 0
-      max(20px, env(safe-area-inset-bottom));
+      max(64px, env(safe-area-inset-bottom));
   }
   .panorama img {
     object-position: 59% center;
@@ -486,20 +421,6 @@
     padding-inline: 6px;
     white-space: nowrap;
   }
-  .heroBase {
-    padding-top: 14px;
-  }
-  .views,
-  .heroBase a {
-    font-size: 13px;
-    gap: 8px;
-  }
-  .counter {
-    display: none;
-  }
-  .views span {
-    margin-right: 6px;
-  }
   .row {
     gap: 12px;
     align-items: end;
@@ -522,19 +443,11 @@
   .actions > * {
     gap: 5px;
   }
-  .views span {
-    display: none;
-  }
   .row {
     flex-direction: column;
     align-items: start;
   }
   .row a {
     align-self: start;
-  }
-}
-@media (scripting: none) {
-  .views {
-    display: none;
   }
 }
