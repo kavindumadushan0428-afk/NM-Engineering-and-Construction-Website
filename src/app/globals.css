@@ -2086,7 +2086,6 @@ main:focus {
 @media (prefers-reduced-motion:reduce) {
   .engineering-scene {display:none}
 }
-.light-wake,
 .page-curtain {
   pointer-events: none;
   position: fixed;
@@ -2095,10 +2094,6 @@ main:focus {
   height: 100%;
   opacity: 0;
 }
-.light-wake {
-  z-index: 40;
-}
-.light-wake[data-initialized="css"],
 .page-curtain::before {
   background: url("/Image/architectural-study.svg") repeat 0 0 / 880px 600px;
 }
@@ -2115,7 +2110,7 @@ main:focus {
   opacity: 0.17;
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
-  .light-wake, .page-curtain { display: none; }
+  .page-curtain { display: none; }
 }
 .floating-chat, .chat-panel {
   position: fixed;

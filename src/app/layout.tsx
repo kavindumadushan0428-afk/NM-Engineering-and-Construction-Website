@@ -3,7 +3,7 @@ import { Manrope, Libre_Baskerville } from "next/font/google";
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import LightWake from "@/components/motion/LightWake";
+import PageTransition from "@/components/motion/PageTransition";
 import VRComingSoonModal from "@/components/ui/VRComingSoonModal";
 import { company, siteUrl, description } from "@/lib/site";
 import "./globals.css";
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <Navbar />
-        <LightWake />
+        <PageTransition />
         {children}
         <Footer />
         <VRComingSoonModal />
