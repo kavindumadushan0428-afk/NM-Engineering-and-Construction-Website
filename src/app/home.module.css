@@ -1,5 +1,6 @@
 .home {
-  padding-top: 80px;
+  --hero-nav-height: 80px;
+  padding-top: 0;
   color: var(--carbon);
 }
 .home .block {
@@ -10,7 +11,7 @@
 .home h1,
 .home h2,
 .contact :global(.form-panel) h2 {
-  font: 700 clamp(2rem, 3.55vw, 3rem)/1.18 var(--display);
+  font: 700 var(--title-size)/1.18 var(--display);
   letter-spacing: -0.05em;
   margin: 0 0 var(--heading-gap);
   text-wrap: balance;
@@ -32,181 +33,193 @@
   text-transform: uppercase;
 }
 .home .label {
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 .label:before {
   content: "";
-  display: block;
-  width: 52px;
-  height: 4px;
+  width: 32px;
+  height: 2px;
   background: var(--brand);
-  margin-bottom: 18px;
 }
 .hero {
-  overflow: clip;
   position: relative;
   isolation: isolate;
-  background: #172015;
+  background: #192016;
+  overflow: clip;
   color: white;
   display: grid;
+  grid-template-rows: 1fr auto;
   align-items: center;
-  min-height: clamp(510px, 39vw, 780px);
-  padding-block: 84px;
+  gap: 42px;
+  min-height: 100svh;
+  padding-block: calc(60px + var(--hero-nav-height))
+    max(30px, env(safe-area-inset-bottom));
 }
-.panorama {
+.panorama,
+.hero:after {
   position: absolute;
   inset: 0;
   z-index: -2;
   overflow: hidden;
 }
-.hero img {
+.panorama img {
   object-fit: cover;
-  object-position: 58% 50%;
-  z-index: -2;
+  object-position: 56% center;
+  opacity: 0;
+  transition:
+    opacity 0.9s var(--ease),
+    scale 1.3s var(--ease);
+  scale: 1.055;
+}
+.panorama img[data-current="true"] {
+  opacity: 1;
+  scale: 1;
 }
 .hero:after {
   content: "";
-  position: absolute;
-  inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    90deg,
-    #050906ad 0%,
-    #08090498 33%,
-    #07090480 51%,
-    transparent 76%
-  );
+  background:
+    linear-gradient(0deg, #080a07aa, transparent 26%),
+    linear-gradient(
+      90deg,
+      #080b08c9,
+      #090b088f 38%,
+      #090a0738 64%,
+      transparent 85%
+    );
 }
 .location {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  text-shadow: 0 1px 6px #0007;
 }
-.location:before {
-  content: "";
-  height: 14px;
-  width: 14px;
-  background:
-    linear-gradient(white, white) center/1px 100% no-repeat,
-    linear-gradient(white, white) center/100% 1px no-repeat;
+.location svg {
+  font-size: 17px;
 }
 .hero h1 {
-  font-size: clamp(42px, 3.75vw, 58px);
+  font-size: clamp(46px, 4.9vw, 78px);
   line-height: 1.12;
-  margin: 18px 0;
+  margin: 22px 0;
   text-shadow: 0 2px 24px #0004;
+  letter-spacing: -0.056em;
 }
 .hero h1 > * {
   display: block;
 }
 .hero p:last-of-type {
-  font-size: clamp(15px, 1.25vw, 17px);
+  font-size: clamp(16px, 1.3vw, 19px);
   font-weight: 500;
-  text-shadow: 0 1px 4px #000;
+  text-shadow: 0 1px 5px #000;
+  text-wrap: balance;
+  max-width: 50ch;
 }
-.hero small {
-  position: absolute;
-  right: 3vw;
-  bottom: 22px;
-  padding: 5px 10px;
-  background: #111a;
-  font-size: 10px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+.actions,
+.call,
+.heroBase,
+.heroBase a,
+.views,
+.counter {
+  display: flex;
+  align-items: center;
 }
 .actions {
-  display: flex;
-  gap: 16px;
-  margin-top: 28px;
+  gap: 14px;
+  margin-top: 32px;
   flex-wrap: wrap;
 }
+.actions > * {
+  min-height: 52px;
+  padding: 12px 24px;
+}
 .call {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 10px 20px;
   border-radius: var(--radius-control);
-  border: 1px solid #fff9;
-  background: #1116;
-  backdrop-filter: blur(6px);
+  border: 1px solid #ffffff9c;
+  background: #1115;
+  backdrop-filter: blur(10px);
   font-size: 14px;
   font-weight: 600;
+  transition: background 0.3s;
 }
 .call:hover {
   background: var(--carbon);
 }
-.band,
+.heroBase {
+  width: var(--site-width);
+  margin: auto;
+  justify-content: space-between;
+  border-top: 1px solid #fff5;
+  padding-top: 20px;
+  gap: 12px;
+  text-shadow: 0 1px 5px #000;
+}
+.heroBase a,
+.views {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.heroBase a svg {
+  font-size: 18px;
+  transition: translate 0.3s;
+}
+.heroBase a:hover svg {
+  translate: 0 4px;
+}
+.views button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fffa;
+  border-radius: 50%;
+  font-size: 20px;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.views button:hover {
+  background: white;
+  color: var(--carbon);
+}
+.counter {
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  margin: 0 16px;
+}
+.counter i {
+  width: clamp(70px, 7vw, 115px);
+  height: 2px;
+  background: #ffffff55;
+}
+.counter i:before {
+  content: "";
+  display: block;
+  width: calc(100% / 3);
+  height: 100%;
+  background: white;
+  translate: calc(var(--index) * 100%) 0;
+  transition: translate 0.65s var(--ease);
+}
 .projects {
   background: var(--carbon);
   color: white;
 }
-.band > div {
-  display: flex;
-  padding-block: clamp(22px, 2.5vw, 40px);
-}
-.band a {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  font-size: 17px;
-  font-weight: 600;
-  min-height: 42px;
-}
-.band a + a {
-  border-left: 1px solid #ffffff40;
-}
-.band svg {
-  font-size: 36px;
-  stroke-width: 1.6;
-  color: var(--brand);
-}
-.band a:hover,
-.contact aside a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 50px 32px;
-}
-.card {
-  display: block;
-  height: 100%;
-}
-.image {
-  position: relative;
-  aspect-ratio: 1.75;
-  overflow: hidden;
-  border-radius: var(--radius-inner);
-}
-.image img {
-  object-fit: cover;
-}
-.card h3 {
-  margin: 20px 0 7px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.card svg {
-  flex: none;
-  color: var(--brand);
-}
-.card:hover h3,
 .why a,
 .faq summary:hover {
   color: var(--brand);
 }
-.card p,
 .split p:not(.label),
 .why p:not(.label),
-.faq p {
-  font-size: 15px;
+.faq details p {
+  font-size: var(--font-body);
   color: var(--muted);
   line-height: 1.65;
 }
@@ -283,6 +296,27 @@
 .faq {
   background: var(--warm);
 }
+.faq .block {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 6%;
+}
+.faq h2 {
+  margin-bottom: 18px;
+}
+.faq a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--brand);
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+}
+.faq a:hover,
+.contact a:hover {
+  text-decoration: underline;
+}
 .faq details {
   border-top: 1px solid #1113;
 }
@@ -310,7 +344,7 @@
 .faq details[open] summary:after {
   content: "−";
 }
-.faq p {
+.faq details p {
   max-width: 68ch;
   padding-bottom: 24px;
 }
@@ -380,54 +414,20 @@
   .faq details[open] p {
     animation: settle 0.7s var(--ease);
   }
-  .band svg,
-  .card svg,
-  .image img,
-  .card {
-    transition: transform 0.6s var(--ease);
-  }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card:hover {
-    transform: translateY(-4px);
-  }
-  .card:hover img {
-    transform: scale(1.055);
-  }
-  .card:hover svg {
-    transform: translate(2px, -3px);
-  }
-  .band a:hover svg {
-    transform: translateY(-4px);
-  }
-}
-@media (max-width: 950px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .band a {
-    font-size: 15px;
-    gap: 8px;
-  }
-  .band svg {
-    font-size: 28px;
-  }
 }
 @media (max-width: 800px) {
   .home {
-    padding-top: 68px;
+    --hero-nav-height: 68px;
   }
   .split,
   .contact,
-  .why {
+  .why,
+  .faq .block {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 30px;
   }
   .why img {
-    height: 280px;
-  }
-  .contact :global(.form-note:last-child) {
-    display: none;
+    height: clamp(220px, 58vw, 320px);
   }
   .contact img {
     display: none;
@@ -436,70 +436,80 @@
     border-top: 1px solid var(--line);
     padding-top: 24px;
   }
-  .hero:after {
-    background: linear-gradient(90deg, #080907aa, #08090768 69%, transparent);
+  .faq h2 {
+    margin-bottom: 4px;
+  }
+  .hero h1 {
+    font-size: 7vw;
   }
 }
 @media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
   .hero {
     align-items: end;
-    min-height: clamp(530px, 73svh, 680px);
-    padding: 180px 0 62px;
+    gap: clamp(32px, 7svh, 78px);
+    padding: calc(var(--hero-nav-height) + 56px) 0
+      max(20px, env(safe-area-inset-bottom));
   }
-  .hero img {
-    object-position: 54% center;
+  .panorama img {
+    object-position: 59% center;
   }
   .hero:after {
     background: linear-gradient(
       0deg,
-      #080906f5 0%,
-      #080906ad 42%,
-      transparent 84%
+      #080906ee,
+      #080906ab 37%,
+      #0809061a 76%,
+      #08090626
     );
   }
   .hero h1 {
-    font-size: 8.05vw;
-  }
-  .hero small {
-    bottom: 13px;
-    right: 5vw;
-    font-size: 9px;
+    font-size: 8.75vw;
+    margin: 16px 0;
   }
   .location {
     font-size: 10px;
   }
+  .hero p:last-of-type {
+    max-width: 36ch;
+    font-size: 15px;
+  }
   .actions {
     gap: 10px;
-    margin-top: 22px;
+    margin-top: 24px;
+    flex-wrap: nowrap;
   }
   .actions > * {
-    width: 100%;
-    min-height: 46px;
+    flex: 1;
+    min-height: 48px;
+    font-size: clamp(12px, 3.38vw, 14px);
+    gap: 8px;
+    padding-inline: 6px;
+    white-space: nowrap;
   }
-  .band > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px 0;
+  .heroBase {
+    padding-top: 14px;
   }
-  .band a:nth-child(odd) {
-    border: none;
+  .views,
+  .heroBase a {
+    font-size: 13px;
+    gap: 8px;
   }
-  .band a {
-    font-size: 14px;
+  .counter {
+    display: none;
   }
-  .band svg {
-    font-size: 25px;
+  .views span {
+    margin-right: 6px;
   }
   .row {
-    align-items: start;
-    flex-direction: column;
+    gap: 12px;
+    align-items: end;
   }
   .row a {
-    align-self: start;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .row h2 {
+    font-size: clamp(24px, 6.9vw, 36px);
   }
   .split strong {
     font-size: 26px;
@@ -507,7 +517,24 @@
   .split li {
     gap: 16px;
   }
-  .card h3 {
-    margin-top: 16px;
+}
+@media (max-width: 365px) {
+  .actions > * {
+    gap: 5px;
+  }
+  .views span {
+    display: none;
+  }
+  .row {
+    flex-direction: column;
+    align-items: start;
+  }
+  .row a {
+    align-self: start;
+  }
+}
+@media (scripting: none) {
+  .views {
+    display: none;
   }
 }

@@ -14,8 +14,12 @@ export default function CinematicScroll() {
       if (disposed || initialized || !preference.matches) return;
       const main = document.querySelector<HTMLElement>("main#main-content");
       if (!main || main.getBoundingClientRect().height === 0) return;
-      // Let dedicated scrollytelling components manage their respective pages
-      if (main.querySelector(".home-hero, .page-hero")) return;
+      if (
+        !main.querySelector(
+          "[data-scroll-reveal], [data-architecture-hero], .page-hero",
+        )
+      )
+        return;
       initialized = true;
       observer?.disconnect();
       try {
@@ -113,7 +117,7 @@ export default function CinematicScroll() {
               const fine = desktop && matchMedia("(pointer: fine)").matches;
               if (fine) {
                 gsap.fromTo(
-                  hero.querySelector("img"),
+                  hero.querySelector("[data-panorama]"),
                   { scale: 1.02 },
                   {
                     scale: 1.14,
@@ -128,25 +132,25 @@ export default function CinematicScroll() {
                   },
                 );
               }
-              main
-                .querySelectorAll<HTMLElement>("[data-service-image]")
-                .forEach((image) => {
-                  gsap.from(image, {
-                    clipPath: "inset(0 0 20% 0)",
-                    duration: 0.85,
-                    ease: "power3.out",
-                    clearProps: "clipPath",
-                    scrollTrigger: {
-                      trigger: image,
-                      start: "top 96%",
-                      once: true,
-                    },
-                  });
-                });
               const size = new ResizeObserver(refresh);
               size.observe(main);
               resize = size;
             }
+            main
+              .querySelectorAll<HTMLElement>("[data-service-image]")
+              .forEach((image) => {
+                gsap.from(image, {
+                  clipPath: "inset(0 0 20% 0)",
+                  duration: 0.85,
+                  ease: "power3.out",
+                  clearProps: "clipPath",
+                  scrollTrigger: {
+                    trigger: image,
+                    start: "top 96%",
+                    once: true,
+                  },
+                });
+              });
             if (desktop) {
               // Move whole frames: image size, object-fit and crop stay untouched.
               main

@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import StartProject from "@/components/ui/StartProject";
+import ServiceIcon from "@/components/ui/ServiceIcon";
 import Arrow from "@/components/ui/Arrow";
 import { LuChevronDown, LuX } from "react-icons/lu";
 import { services } from "@/lib/data";
@@ -11,8 +13,8 @@ import { company } from "@/lib/site";
 import { FaWhatsapp } from "react-icons/fa6";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-
   { href: "/#process", label: "Process" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
@@ -28,18 +30,44 @@ export default function Navbar() {
     chat.current?.hidePopover?.();
   }, [pathname]);
   const [scrolled, setScrolled] = useState(false);
+  const [section, setSection] = useState("/");
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [serviceMenu, setServiceMenu] = useState<"closed" | "hover" | "open">(
+    "closed",
+  );
+  const servicesOpen = serviceMenu !== "closed";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const sections =
+      pathname === "/"
+        ? Array.from(
+            document.querySelectorAll<HTMLElement>("main > section[id]"),
+          )
+        : [];
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const focused = sections.find((block) => {
+        const box = block.getBoundingClientRect();
+        return box.top <= innerHeight * 0.35 && box.bottom > innerHeight * 0.35;
+      });
+      const id = focused?.id;
+      setSection(
+        id === "process" || id === "capabilities"
+          ? "/#process"
+          : id === "inquiry" || id === "questions"
+            ? "/contact"
+            : id
+              ? "/" + id
+              : "/",
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -95,15 +123,17 @@ export default function Navbar() {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    setServicesOpen(false);
+    setServiceMenu("closed");
     const isCurrentPage = pathname === href;
 
     if (open) {
       close();
     }
 
-    if (isCurrentPage) {
+    if (isCurrentPage && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
+      if (location.hash)
+        history.replaceState(history.state, "", pathname + location.search);
       requestAnimationFrame(() => {
         scrollToTop();
       });
@@ -111,8 +141,8 @@ export default function Navbar() {
   };
 
   const active = (href: string) =>
-    href === "/"
-      ? pathname === "/"
+    pathname === "/"
+      ? href === section
       : pathname === href || pathname.startsWith(href + "/");
 
   return (
@@ -125,15 +155,22 @@ export default function Navbar() {
             aria-label="N&M Engineering — home"
             onClick={(e) => handleNavClick(e, "/")}
           >
-            <Image
-              src="/Image/Logo/nm-logo-web.png"
-              alt="N&M Engineering Services"
-              width={420}
-              height={269}
-              className="brand-logo"
-              loading="eager"
-              sizes="92px"
-            />
+            <span className="brand-mark">
+              <Image
+                src="/Image/Logo/nm-logo-web.png"
+                alt="N&M Engineering Services"
+                width={420}
+                height={269}
+                className="brand-logo"
+                loading="eager"
+                sizes="58px"
+              />
+            </span>
+            <span className="brand-type" aria-hidden="true">
+              Engineering
+              <br />
+              Services
+            </span>
           </Link>
 
           <div className="desktop-nav">
@@ -141,17 +178,22 @@ export default function Navbar() {
               <div
                 key={link.href}
                 className="nav-item"
-                onMouseEnter={() => {
-                  if (link.href === "/services") setServicesOpen(true);
+                onPointerEnter={(event) => {
+                  if (
+                    link.href === "/services" &&
+                    event.pointerType === "mouse" &&
+                    !servicesOpen
+                  )
+                    setServiceMenu("hover");
                 }}
-                onMouseLeave={() => setServicesOpen(false)}
+                onMouseLeave={() => setServiceMenu("closed")}
                 onBlur={(e) => {
                   if (!e.currentTarget.contains(e.relatedTarget))
-                    setServicesOpen(false);
+                    setServiceMenu("closed");
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Escape") {
-                    setServicesOpen(false);
+                    setServiceMenu("closed");
                     e.currentTarget.querySelector("button")?.focus();
                   }
                 }}
@@ -160,7 +202,13 @@ export default function Navbar() {
                   prefetch={false}
                   href={link.href}
                   className="nav-link"
-                  aria-current={active(link.href) ? "page" : undefined}
+                  aria-current={
+                    active(link.href)
+                      ? pathname === "/" && link.href !== "/"
+                        ? "location"
+                        : "page"
+                      : undefined
+                  }
                   onClick={(e) => handleNavClick(e, link.href)}
                 >
                   {link.label}
@@ -170,10 +218,14 @@ export default function Navbar() {
                     <button
                       type="button"
                       className="services-toggle"
-                      aria-label="Show service links"
+                      aria-label="Service links"
                       aria-expanded={servicesOpen}
                       aria-controls="service-links"
-                      onClick={() => setServicesOpen((v) => !v)}
+                      onClick={() =>
+                        setServiceMenu((mode) =>
+                          mode === "open" ? "closed" : "open",
+                        )
+                      }
                     >
                       <LuChevronDown
                         size={12}
@@ -205,18 +257,8 @@ export default function Navbar() {
           </div>
 
           <div className="nav-actions">
-            <Link
-              prefetch={false}
-              href="/book-consultation"
-              className="button primary nav-cta"
-              aria-haspopup="dialog"
-              onNavigate={(event) => {
-                event.preventDefault();
-                consultation.current?.showModal();
-              }}
-            >
-              Start a project <Arrow diagonal />
-            </Link>
+            <StartProject className="nav-cta" />
+            <ChatButton docked />
             <button
               type="button"
               ref={trigger}
@@ -283,7 +325,13 @@ export default function Navbar() {
                 prefetch={false}
                 href={link.href}
                 className="mobile-nav-link"
-                aria-current={active(link.href) ? "page" : undefined}
+                aria-current={
+                  active(link.href)
+                    ? pathname === "/" && link.href !== "/"
+                      ? "location"
+                      : "page"
+                    : undefined
+                }
                 onClick={(e) => handleNavClick(e, link.href)}
               >
                 <span>{link.label}</span>
@@ -304,17 +352,14 @@ export default function Navbar() {
               )}
             </Link>
           </nav>
-          <Link
-            href="/contact"
-            className="mobile-menu-cta"
-            onClick={(e) => handleNavClick(e, "/contact")}
-          >
-            Let’s talk <Arrow diagonal size={14} />
-          </Link>
+          <a href={company.phoneHref} className="mobile-menu-cta">
+            Call {company.phone} <Arrow diagonal size={14} />
+          </a>
           <p className="mobile-menu-note">Rambukkana · Kegalle · Sri Lanka</p>
         </dialog>
       </header>
       <dialog
+        id="consultation-picker"
         ref={consultation}
         className="consultation-picker"
         aria-labelledby="consult-title"
@@ -342,27 +387,20 @@ export default function Navbar() {
               prefetch={false}
               onNavigate={() => consultation.current?.close()}
             >
+              <ServiceIcon slug={service.slug} size={20} />
               {service.title}
               <Arrow diagonal size={16} />
             </Link>
           ))}
           <Link
-            href="/book-consultation"
+            href="/book-consultation?service=undecided"
             onNavigate={() => consultation.current?.close()}
           >
             Help me choose <Arrow size={16} />
           </Link>
         </div>
       </dialog>
-      <button
-        type="button"
-        popoverTarget="whatsapp-panel"
-        className="floating-chat"
-        aria-label="WhatsApp contact options"
-      >
-        <FaWhatsapp aria-hidden="true" />
-        <span>WhatsApp</span>
-      </button>
+      <ChatButton />
       <div
         id="whatsapp-panel"
         className="chat-panel"
@@ -391,8 +429,25 @@ export default function Navbar() {
           <FaWhatsapp size={20} aria-hidden="true" /> Chat on WhatsApp
         </a>
       </div>
+    </>
+  );
+}
+
+function ChatButton({ docked = false }: { docked?: boolean }) {
+  const style = docked ? "nav-chat" : "floating-chat";
+  return (
+    <>
+      <button
+        type="button"
+        popoverTarget="whatsapp-panel"
+        className={style}
+        aria-label="WhatsApp contact options"
+      >
+        <FaWhatsapp aria-hidden="true" />
+        {!docked && <span>WhatsApp</span>}
+      </button>
       <a
-        className="floating-chat chat-fallback"
+        className={style + " chat-fallback"}
         href={company.whatsapp}
         aria-label="Message N&M on WhatsApp"
       >

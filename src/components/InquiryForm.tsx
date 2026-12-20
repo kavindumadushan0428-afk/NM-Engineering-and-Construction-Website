@@ -26,20 +26,61 @@ export default function InquiryForm({
   >("idle");
   const [message, setMessage] = useState("");
   const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [copyFallback, setCopyFallback] = useState(false);
   const statusRef = useRef<HTMLDivElement>(null);
   const keyRef = useRef("");
   const matchedService =
-    services.find(
-      (s) =>
-        s.title.toLowerCase() === initialService.toLowerCase() ||
-        s.slug.toLowerCase() === initialService.toLowerCase(),
-    )?.title || "";
+    initialService === "undecided"
+      ? "Not sure yet"
+      : services.find(
+          (s) =>
+            s.title.toLowerCase() === initialService.toLowerCase() ||
+            s.slug.toLowerCase() === initialService.toLowerCase(),
+        )?.title || "";
   const title =
     kind === "consultation"
       ? "Tell us about your project."
       : kind === "vr"
         ? "Stay in the picture."
         : "Start a conversation.";
+  const contactFields = (
+    <>
+      <div className="field">
+        <label htmlFor="phone">
+          Phone number{kind === "consultation" ? " *" : ""}
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          required={kind === "consultation"}
+          maxLength={30}
+          autoComplete="tel"
+          placeholder="+94"
+        />
+      </div>
+      <div className="field">
+        <label htmlFor="service">
+          Service{kind === "consultation" ? " *" : ""}
+        </label>
+        <select
+          id="service"
+          name="service"
+          required={kind === "consultation"}
+          defaultValue={matchedService}
+        >
+          <option value="">Select a service</option>
+          {services.map((s) => (
+            <option key={s.slug} value={s.title}>
+              {s.title}
+            </option>
+          ))}
+          <option>Not sure yet</option>
+        </select>
+      </div>
+    </>
+  );
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (state === "sending") return;
@@ -61,6 +102,8 @@ export default function InquiryForm({
       consent: raw.consent === "on",
     });
     if (!result.data) {
+      const optional = e.currentTarget.querySelector("details");
+      if (optional) optional.open = true;
       setState("error");
       setMessage(result.error!);
       requestAnimationFrame(() => statusRef.current?.focus());
@@ -71,7 +114,7 @@ export default function InquiryForm({
     if (!emailEnabled) {
       setState("draft");
       setMessage(
-        "Your email draft is ready. Open it below, review the details and send it from your email app. Nothing has been sent yet.",
+        "Your draft is ready. Choose an app to review and send it. Nothing has been sent yet.",
       );
       requestAnimationFrame(() => statusRef.current?.focus());
       return;
@@ -115,7 +158,7 @@ export default function InquiryForm({
       <p className="form-note">
         {emailEnabled
           ? "Share a few details and our team will be in touch."
-          : "Prepare a draft to review and send using your email app. An email app must be set up on your device; nothing is sent from this page."}{" "}
+          : "Prepare a message here, then send it from WhatsApp or your email app."}{" "}
         Required fields are marked *.
       </p>
       <form
@@ -123,6 +166,8 @@ export default function InquiryForm({
         onSubmit={submit}
         onChange={() => {
           setDraft("");
+          setCopied(false);
+          setCopyFallback(false);
           keyRef.current = "";
           if (state === "draft" || state === "error") {
             setState("idle");
@@ -152,7 +197,7 @@ export default function InquiryForm({
                 minLength={2}
                 maxLength={100}
                 autoComplete="name"
-                placeholder="Your full name"
+                placeholder="Your name"
               />
             </div>
             <div className="field">
@@ -167,62 +212,10 @@ export default function InquiryForm({
                 placeholder="you@example.com"
               />
             </div>
-            <div className="field">
-              <label htmlFor="phone">
-                Phone number{kind === "consultation" ? " *" : ""}
-              </label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                required={kind === "consultation"}
-                maxLength={30}
-                autoComplete="tel"
-                placeholder="+94"
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="service">
-                Service{kind === "consultation" ? " *" : ""}
-              </label>
-              <select
-                id="service"
-                name="service"
-                required={kind === "consultation"}
-                defaultValue={matchedService}
-              >
-                <option value="">Select a service</option>
-                {services.map((s) => (
-                  <option key={s.slug} value={s.title}>
-                    {s.title}
-                  </option>
-                ))}
-                <option>Not sure yet</option>
-              </select>
-            </div>
-            {kind !== "vr" && (
-              <div className="field wide">
-                <label htmlFor="location">Project location</label>
-                <input
-                  id="location"
-                  name="location"
-                  maxLength={150}
-                  placeholder="Town or area"
-                />
-              </div>
-            )}
             {kind === "consultation" && (
               <>
-                <div className="field">
-                  <label htmlFor="budget">Indicative budget (LKR)</label>
-                  <input
-                    id="budget"
-                    name="budget"
-                    maxLength={100}
-                    placeholder="Optional / to discuss"
-                  />
-                </div>
-                <div className="field">
+                {contactFields}
+                <div className="field wide">
                   <label htmlFor="method">Preferred contact method *</label>
                   <select id="method" name="method" required defaultValue="">
                     <option value="">Choose a method</option>
@@ -231,21 +224,13 @@ export default function InquiryForm({
                     ))}
                   </select>
                 </div>
-                <div className="field">
-                  <label htmlFor="date">Preferred date</label>
-                  <input id="date" name="date" type="date" />
-                </div>
-                <div className="field">
-                  <label htmlFor="time">Preferred time (Sri Lanka)</label>
-                  <input id="time" name="time" type="time" />
-                </div>
               </>
             )}
             <div className="field wide">
               <label htmlFor="message">
                 {kind === "vr"
                   ? "What would you like to explore?"
-                  : "Tell us about your project *"}
+                  : "Project brief *"}
               </label>
               <textarea
                 id="message"
@@ -253,10 +238,61 @@ export default function InquiryForm({
                 required={kind !== "vr"}
                 minLength={kind !== "vr" ? 15 : undefined}
                 maxLength={4000}
-                placeholder="Your ideas, requirements and any questions…"
+                placeholder={
+                  kind === "vr"
+                    ? "Your questions"
+                    : "What do you need help with? (15 characters or more)"
+                }
               />
             </div>
           </div>
+          <details className="form-options">
+            <summary>
+              {kind === "consultation"
+                ? "Location, budget & meeting time"
+                : kind === "vr"
+                  ? "Phone & service"
+                  : "Phone, service & location"}{" "}
+              (optional)
+            </summary>
+            <div className="form-grid">
+              {kind !== "consultation" && contactFields}
+              {kind !== "vr" && (
+                <div
+                  className={kind === "consultation" ? "field" : "field wide"}
+                >
+                  <label htmlFor="location">Project location</label>
+                  <input
+                    id="location"
+                    name="location"
+                    maxLength={150}
+                    placeholder="Town or area"
+                  />
+                </div>
+              )}
+              {kind === "consultation" && (
+                <>
+                  <div className="field">
+                    <label htmlFor="budget">Indicative budget (LKR)</label>
+                    <input
+                      id="budget"
+                      name="budget"
+                      maxLength={100}
+                      placeholder="Optional / to discuss"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="date">Preferred date</label>
+                    <input id="date" name="date" type="date" />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="time">Preferred time (Sri Lanka)</label>
+                    <input id="time" name="time" type="time" />
+                  </div>
+                </>
+              )}
+            </div>
+          </details>
           <label className="consent">
             <input name="consent" type="checkbox" required />
             <span>
@@ -269,7 +305,8 @@ export default function InquiryForm({
               ? "Sending your inquiry…"
               : emailEnabled
                 ? "Send inquiry"
-                : "Prepare email inquiry"}
+                : "Prepare inquiry"}
+            <Arrow size={16} />
           </button>
         </fieldset>
         {message && (
@@ -301,8 +338,32 @@ export default function InquiryForm({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Send via WhatsApp <Arrow diagonal size={14} />
+                  Open WhatsApp <Arrow diagonal size={14} />
                 </a>
+                <button
+                  className="text-link"
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(draft);
+                      setCopied(true);
+                    } catch {
+                      setCopyFallback(true);
+                    }
+                  }}
+                >
+                  {copied ? "Copied" : "Copy message"}
+                </button>
+                {copyFallback && (
+                  <textarea
+                    className="copy-fallback"
+                    aria-label="Copy this message"
+                    readOnly
+                    rows={5}
+                    value={draft}
+                    onFocus={(event) => event.currentTarget.select()}
+                  />
+                )}
                 <a className="text-link" href={company.phoneHref}>
                   Call N&M <Arrow size={14} />
                 </a>

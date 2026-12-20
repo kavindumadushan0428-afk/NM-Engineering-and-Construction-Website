@@ -59,6 +59,8 @@ export default function EngineeringMotion() {
       }
       async function setup() {
         if (
+          (navigator as Navigator & { connection?: { saveData?: boolean } })
+            .connection?.saveData ||
           !window.WebGL2RenderingContext ||
           navigator.hardwareConcurrency <= 2
         )

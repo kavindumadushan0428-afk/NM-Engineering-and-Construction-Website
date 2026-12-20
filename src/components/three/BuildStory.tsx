@@ -1,7 +1,15 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { LuArrowDown, LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import {
+  LuArrowDown,
+  LuChevronLeft,
+  LuChevronRight,
+  LuPlay,
+  LuPause,
+  LuRotate3D,
+  LuRotateCcw,
+} from "react-icons/lu";
 import s from "./build.module.css";
 
 const stages = [
@@ -57,15 +65,18 @@ export default function BuildStory() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
   const [value, setValue] = useState(100);
+  const [playing, setPlaying] = useState(false);
+  const position = useRef(100);
+  const orbit = useRef<((radians: number | null) => void) | null>(null);
+  const gesture = useRef<{ x: number; pointer: number } | null>(null);
   const seek = useRef<((v: number) => void) | null>(null);
   const index = Math.round(value / 10);
   useEffect(() => {
     const area = root.current!,
       frame = panel.current!,
       target = canvas.current!;
-    const motion = matchMedia(
-      "(prefers-reduced-motion: reduce), (max-height:689px)",
-    );
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const compact = matchMedia("(max-width: 800px), (max-height: 689px)");
     const connection = navigator as Navigator & {
       connection?: { saveData?: boolean };
       deviceMemory?: number;
@@ -73,6 +84,7 @@ export default function BuildStory() {
     let stop: () => void = () => {};
     function init() {
       stop();
+      setPlaying(false);
       if (
         motion.matches ||
         connection.connection?.saveData ||
@@ -83,11 +95,15 @@ export default function BuildStory() {
         return;
       }
       // Reserve scroll travel before importing WebGL, including during hash navigation.
-      delete area.dataset.compact;
+      const manual = compact.matches;
+      if (manual) area.dataset.compact = "true";
+      else delete area.dataset.compact;
       let disposed = false,
         scheduled = 0,
-        current = 0,
-        goal = 0,
+        current = manual ? position.current / 100 : 0,
+        goal = current,
+        bearing = 0,
+        targetBearing = 0,
         previous = 0;
       let scene:
         ReturnType<typeof import("./buildScene").buildScene> | undefined;
@@ -98,15 +114,18 @@ export default function BuildStory() {
         previous = time;
         current += mix * (goal - current);
         if (Math.abs(goal - current) < 0.0008) current = goal;
-        scene.render(current);
-        setValue(Math.round(current * 100));
-        if (current !== goal) scheduled = requestAnimationFrame(draw);
+        bearing += mix * (targetBearing - bearing);
+        if (Math.abs(targetBearing - bearing) < 0.0008) bearing = targetBearing;
+        scene.render(current, bearing);
+        if (!manual) setValue(Math.round(current * 100));
+        if (current !== goal || bearing !== targetBearing)
+          scheduled = requestAnimationFrame(draw);
       }
       function request() {
         if (!scheduled) scheduled = requestAnimationFrame(draw);
       }
       function scroll() {
-        if (disposed) return;
+        if (disposed || manual) return;
         const rect = area.getBoundingClientRect();
         const range = rect.height - frame.offsetHeight;
         if (range <= 1) return;
@@ -131,6 +150,7 @@ export default function BuildStory() {
         scene?.dispose();
         scene = undefined;
         seek.current = null;
+        orbit.current = null;
         setLive(false);
         scroll();
       }
@@ -154,9 +174,18 @@ export default function BuildStory() {
             });
             if (!gl) return;
             scene = buildScene(target);
+            if (manual) current = goal = position.current / 100;
             target.addEventListener("webglcontextlost", lose);
             seek.current = (v) => {
-              goal = current = v / 100;
+              goal = v / 100;
+              if (!manual) current = goal;
+              request();
+            };
+            orbit.current = (angle) => {
+              if (angle === null) {
+                const fullTurn = Math.PI * 2;
+                targetBearing = Math.round(bearing / fullTurn) * fullTurn;
+              } else targetBearing += angle;
               request();
             };
             setLive(true);
@@ -182,19 +211,44 @@ export default function BuildStory() {
         target.removeEventListener("webglcontextlost", lose);
         scene?.dispose();
         seek.current = null;
+        orbit.current = null;
         setLive(false);
+        position.current = 100;
         setValue(100);
       };
     }
     init();
     motion.addEventListener("change", init);
+    compact.addEventListener("change", init);
     return () => {
       motion.removeEventListener("change", init);
+      compact.removeEventListener("change", init);
       stop();
     };
   }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      const next = Math.min(position.current + 10, 100);
+      position.current = next;
+      seek.current?.(next);
+      setValue(next);
+      if (next === 100) setPlaying(false);
+    }, 1550);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setPlaying(false);
+    });
+    observer.observe(root.current!);
+    return () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+    };
+  }, [playing]);
+
   function change(v: number) {
+    setPlaying(false);
     const next = Math.min(100, Math.max(0, v));
+    position.current = next;
     setValue(next);
     seek.current?.(next);
   }
@@ -209,9 +263,24 @@ export default function BuildStory() {
       <div className={s.panel} ref={panel}>
         <div className={s.content}>
           <div className={s.header}>
-            <p>Construction study &nbsp; / &nbsp; 01</p>
+            <p>Construction study</p>
+            <button
+              className={s.play}
+              type="button"
+              onClick={() => {
+                if (value === 100) change(0);
+                setPlaying(!playing);
+              }}
+            >
+              {playing ? (
+                <LuPause aria-hidden="true" />
+              ) : (
+                <LuPlay aria-hidden="true" />
+              )}
+              {playing ? "Pause" : value === 100 ? "Play build" : "Play"}
+            </button>
             <a href="#capabilities">
-              Skip to capabilities <LuArrowDown aria-hidden="true" />
+              Skip animation <LuArrowDown aria-hidden="true" />
             </a>
           </div>
           <div className={s.stage}>
@@ -221,13 +290,56 @@ export default function BuildStory() {
                 to home.
               </h2>
               <div className={s.caption}>
-                <span>{String(value).padStart(2, "0")}%</span>
-                <h3>{stages[index][0]}</h3>
+                <span>Stage {String(index + 1).padStart(2, "0")} / 11</span>
+                <h3 key={index}>{stages[index][0]}</h3>
                 <p>{stages[index][1]}</p>
               </div>
             </div>
             <div className={s.plot}>
-              <canvas ref={canvas} hidden={!live} aria-hidden="true" />
+              <canvas
+                ref={canvas}
+                hidden={!live}
+                aria-hidden="true"
+                onPointerDown={(event) => {
+                  if (!event.isPrimary || event.button !== 0) return;
+                  gesture.current = {
+                    x: event.clientX,
+                    pointer: event.pointerId,
+                  };
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                }}
+                onPointerMove={(event) => {
+                  const drag = gesture.current;
+                  if (!drag || event.pointerId !== drag.pointer) return;
+                  orbit.current?.(
+                    ((drag.x - event.clientX) * Math.PI * 1.5) /
+                      event.currentTarget.clientWidth,
+                  );
+                  drag.x = event.clientX;
+                }}
+                onLostPointerCapture={() => {
+                  gesture.current = null;
+                }}
+              />
+              {live && (
+                <div className={s.orbit} role="group" aria-label="Model view">
+                  <button
+                    type="button"
+                    onClick={() => orbit.current?.(Math.PI / 4)}
+                    aria-label="Rotate house 45 degrees"
+                  >
+                    <LuRotate3D aria-hidden="true" /> Rotate
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => orbit.current?.(null)}
+                    aria-label="Reset house view"
+                    title="Reset view"
+                  >
+                    <LuRotateCcw aria-hidden="true" />
+                  </button>
+                </div>
+              )}
               {!live && (
                 <Image
                   src={"/Image/Concepts/stage-" + index + ".webp"}
@@ -238,7 +350,10 @@ export default function BuildStory() {
               )}
             </div>
           </div>
-          <div className={s.controls}>
+          <div
+            className={s.controls}
+            style={{ "--progress": value + "%" } as React.CSSProperties}
+          >
             <button
               aria-label="Previous building stage"
               disabled={value === 0}
@@ -251,9 +366,11 @@ export default function BuildStory() {
               aria-label="Construction stage"
               min="0"
               max="100"
-              step={live ? 1 : 10}
+              step={10}
               value={value}
-              aria-valuetext={value + "% — " + stages[index][0]}
+              aria-valuetext={
+                "Stage " + (index + 1) + " of 11, " + stages[index][0]
+              }
               onChange={(e) => change(+e.target.value)}
             />
             <button
@@ -265,7 +382,8 @@ export default function BuildStory() {
             </button>
           </div>
           <div className={s.legend}>
-            <span>{live ? "Scroll or drag to build" : "Choose a stage"}</span>
+            <span className={s.scrollTip}>Scroll or drag to build</span>
+            <span className={s.dragTip}>Drag to build</span>
             <span>Illustrative concept</span>
           </div>
         </div>

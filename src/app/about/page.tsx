@@ -3,7 +3,6 @@ import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import CTASection from "@/components/sections/CTASection";
-import AboutScrollytelling from "@/components/motion/AboutScrollytelling";
 import { values, processSteps } from "@/lib/data";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
@@ -14,12 +13,11 @@ export const metadata = pageMetadata(
 export default function About() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <AboutScrollytelling />
       <PageHero
         eyebrow="About N&M"
-        title="People first. Always."
-        description="A small team. A hands-on approach. Homes shaped around the way you live."
-        image="/Image/Projects/project-1.webp"
+        title="N&M Engineering Services."
+        description="Meet the Rambukkana team that brings your house plans, structural details and cost estimates together."
+        image="/Image/Services/D&B.webp"
       />
       <section className="section">
         <Container>
@@ -44,7 +42,7 @@ export default function About() {
             </Reveal>
             <Reveal className="studio-image">
               <Image
-                src="/Image/Services/D&B.webp"
+                src="/Image/Services/Plan.webp"
                 alt="Residential design and construction planning"
                 fill
                 sizes="(max-width: 767px) 100vw, 50vw"

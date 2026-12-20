@@ -1,3 +1,4 @@
+import { LuArrowUp } from "react-icons/lu";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
@@ -19,17 +20,17 @@ export default function Footer() {
               />
             </Link>
             <p>
-              Thoughtfully designed.
-              <br />
-              Carefully engineered. Built for life.
+              Architectural design, structural drawings and quantity surveying
+              in Rambukkana, Sri Lanka.
             </p>
           </div>
           <div>
             <h2>Explore</h2>
             <Link href="/about">About us</Link>
             <Link href="/projects">Projects</Link>
-            <Link href="/vr-experience">VR Experience (Coming Soon)</Link>
-            <Link href="/book-consultation">Book a consultation</Link>
+            <Link href="/services">Services</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/book-consultation">Request a consultation</Link>
           </div>
           <div>
             <h2>Our expertise</h2>
@@ -40,10 +41,10 @@ export default function Footer() {
             ))}
           </div>
           <div>
-            <h2>Let’s build together</h2>
+            <h2>Get in touch</h2>
             <a href={company.phoneHref}>{company.phone}</a>
             <a href={"mailto:" + company.email}>{company.email}</a>
-            <p>{company.address}</p>
+            <a href={company.map}>{company.address}</a>
             <a href={company.whatsapp}>WhatsApp ↗</a>
             <SocialLinks />
           </div>
@@ -53,10 +54,11 @@ export default function Footer() {
             © {new Date().getFullYear()} {company.name}
           </p>
           <div>
+            <Link href="/vr-experience">VR preview · Coming soon</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Website terms</Link>
             <a className="to-top" href="#main-content">
-              Back to top ↑ ↑
+              Back to top <LuArrowUp aria-hidden="true" />
             </a>
           </div>
         </div>

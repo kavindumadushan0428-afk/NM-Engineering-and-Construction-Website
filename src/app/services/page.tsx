@@ -2,7 +2,6 @@ import PageHero from "@/components/ui/PageHero";
 import ServicesPreview from "@/components/sections/ServicesPreview";
 import CTASection from "@/components/sections/CTASection";
 import Container from "@/components/ui/Container";
-import ServicesScrollytelling from "@/components/motion/ServicesScrollytelling";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Engineering services in Rambukkana",
@@ -12,12 +11,11 @@ export const metadata = pageMetadata(
 export default function Services() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <ServicesScrollytelling />
       <PageHero
         eyebrow="Our services"
         title="Engineering services."
-        description="Thoughtful planning and practical engineering, connected through one personal approach to your project."
-        image="/Image/Services/D&B.webp"
+        description="Get help with a single drawing, a cost estimate or a complete set of plans for your home."
+        image="/Image/Services/3D.webp"
       />
       <ServicesPreview />
       <section className="section dark-section">
@@ -42,9 +40,7 @@ export default function Services() {
           </div>
         </Container>
       </section>
-      <div>
-        <CTASection />
-      </div>
+      <CTASection />
     </main>
   );
 }

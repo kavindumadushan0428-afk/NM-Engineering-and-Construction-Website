@@ -2,87 +2,56 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
-import ServiceIcon from "@/components/ui/ServiceIcon";
+import { LuArrowUpRight } from "react-icons/lu";
+import s from "./services.module.css";
 import EngineeringMotion from "@/components/motion/EngineeringMotion";
 import { services } from "@/lib/data";
 
-interface ServicesPreviewProps {
-  limit?: number;
-  showCta?: boolean;
-}
-
-export default function ServicesPreview({
-  limit,
-  showCta = false,
-}: ServicesPreviewProps = {}) {
-  const displayedServices = limit ? services.slice(0, limit) : services;
-  const isFeatured = limit === 3;
-
+export default function ServicesPreview({ home = false }: { home?: boolean }) {
   return (
-    <section className="section" id="expertise">
-      <Container>
+    <section
+      className={"section " + s.services}
+      id={home ? "services" : "expertise"}
+    >
+      <Container className={s.container}>
         <EngineeringMotion />
         <Reveal className="section-top">
           <div>
-            <p className="eyebrow">Our expertise</p>
+            <p className="eyebrow">{home ? "Our expertise" : "What we do"}</p>
             <h2 className="section-heading">
-              Every stage.
-              <br />
-              One considered approach.
+              {home ? "Engineering services." : "Choose a service."}
             </h2>
           </div>
-          <p className="body-copy">
-            From planning a new home to rethinking an existing space. Choose the
-            support your project needs.
-          </p>
         </Reveal>
-
-        <div
-          className={`services-grid ${isFeatured ? "services-grid-featured" : ""}`}
-        >
-          {displayedServices.map((s, i) => (
-            <Reveal key={s.slug} delay={Math.min(i * 0.09, 0.45)}>
+        <div className={s.grid}>
+          {services.map((item, i) => (
+            <Reveal key={item.slug} delay={(i % 3) * 0.075}>
               <Link
-                href={`/services/${s.slug}`}
-                className="service-card"
+                prefetch={false}
+                className={s.card}
                 data-tilt=""
-                aria-label={`View details for ${s.title}`}
+                href={"/services/" + item.slug}
               >
-                <div className="service-card-content">
-                  <div className="flex items-center justify-between gap-3 mb-1">
-                    <span className="service-num">0{s.id}</span>
-                    <div className="service-icon-wrap">
-                      <ServiceIcon slug={s.slug} size={20} />
-                    </div>
-                  </div>
-                  <span className="service-accent" />
-                  <h3 className="service-title">{s.title}</h3>
-                  <p className="service-desc">{s.shortDesc}</p>
-                </div>
-                <div className="service-card-image">
+                <div data-service-image="" className={s.image}>
                   <Image
-                    src={s.image}
-                    alt={s.alt}
+                    src={item.image}
+                    alt={item.alt}
                     fill
-                    sizes={
-                      isFeatured
-                        ? "(max-width: 768px) 100vw, 33vw"
-                        : "(max-width: 480px) calc(100vw - 32px), (max-width: 1024px) 44vw, 22vw"
-                    }
+                    fetchPriority="low"
+                    sizes="(max-width: 639px) 30vw, (max-width: 950px) 44vw, (max-width: 1290px) 29vw, 368px"
                   />
+                  <span>
+                    <LuArrowUpRight aria-hidden="true" />
+                  </span>
+                </div>
+                <div className={s.summary}>
+                  <h3>{item.title}</h3>
+                  <p>{item.shortDesc}</p>
                 </div>
               </Link>
             </Reveal>
           ))}
         </div>
-
-        {showCta && (
-          <Reveal className="services-cta-wrap" delay={0.25}>
-            <Link href="/services" className="button services-explore-btn">
-              Explore All Services
-            </Link>
-          </Reveal>
-        )}
       </Container>
     </section>
   );

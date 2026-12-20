@@ -388,7 +388,7 @@ export function buildScene(canvas: HTMLCanvasElement) {
   };
   let width = 0,
     height = 0;
-  function render(progress: number) {
+  function render(progress: number, rotation = 0) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
@@ -413,9 +413,15 @@ export function buildScene(canvas: HTMLCanvasElement) {
       } else group.scale.y = t;
     }
     const orbit = ease((progress - 0.16) / 0.84);
-    const az = 0.08 + 0.65 * orbit - 0.3 * ease((progress - 0.86) / 0.14);
+    const az =
+      rotation + 0.08 + 0.65 * orbit - 0.3 * ease((progress - 0.86) / 0.14);
     const pitch = 1.39 - 1.04 * orbit;
+    // Keep the site rectangle inside the frame when viewed from a corner.
     const half = Math.max(
+      ((9.2 * Math.abs(Math.cos(az)) + 7.2 * Math.abs(Math.sin(az))) * h) / w,
+      (9.2 * Math.abs(Math.sin(az)) + 7.2 * Math.abs(Math.cos(az))) *
+        Math.sin(pitch) +
+        0.7,
       8.55 + 2.65 * Math.sin(orbit * Math.PI),
       ((10 + 2 * Math.sin(orbit * Math.PI) + 1.6 * orbit) * h) / w,
     );

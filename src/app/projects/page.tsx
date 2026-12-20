@@ -1,5 +1,5 @@
 import Container from "@/components/ui/Container";
-import PageHero from "@/components/ui/PageHero";
+import Link from "next/link";
 import CTASection from "@/components/sections/CTASection";
 import PortfolioCatalog from "@/components/sections/PortfolioCatalog";
 import { pageMetadata } from "@/lib/site";
@@ -13,14 +13,14 @@ export const metadata = pageMetadata(
 export default function Projects() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageHero
-        eyebrow="Projects"
-        title="Our projects."
-        description="Explore completed work and follow construction progress on site."
-        image="/Image/Projects/project-2.webp"
-      />
-      <section className="section" aria-label="Project portfolio">
+      <section className="portfolio-page" aria-label="Project portfolio">
         <Container>
+          <nav aria-label="Breadcrumb" className="breadcrumbs">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Projects</span>
+          </nav>
+          <h1>Our projects.</h1>
           <PortfolioCatalog />
         </Container>
       </section>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/ui/PageHero";
@@ -6,7 +5,6 @@ import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import Arrow from "@/components/ui/Arrow";
 import ServiceIcon from "@/components/ui/ServiceIcon";
-import CTASection from "./CTASection";
 import { services } from "@/lib/data";
 import { company, siteUrl } from "@/lib/site";
 
@@ -91,7 +89,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
               </div>
               <div className="mt-8">
                 <Link
-                  href={`/book-consultation?service=${encodeURIComponent(service.title)}`}
+                  href={`/book-consultation?service=${service.slug}`}
                   className="button primary"
                 >
                   Request a consultation <Arrow size={14} />
@@ -100,13 +98,6 @@ export default function ServiceDetail({ slug }: { slug: string }) {
             </Reveal>
           </div>
         </Container>
-      </section>
-      <section className="service-panorama">
-        <Image src={service.image} alt={service.alt} fill sizes="100vw" />
-        <div className="panorama-caption">
-          <span>Design with intention.</span>
-          <span>N&M / {service.title}</span>
-        </div>
       </section>
 
       <section className="next-service">
@@ -120,7 +111,6 @@ export default function ServiceDetail({ slug }: { slug: string }) {
           </Link>
         </Container>
       </section>
-      <CTASection />
     </main>
   );
 }
