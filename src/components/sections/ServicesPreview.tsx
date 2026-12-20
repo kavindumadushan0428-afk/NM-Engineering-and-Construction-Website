@@ -3,6 +3,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import ServiceIcon from "@/components/ui/ServiceIcon";
+import EngineeringMotion from "@/components/motion/EngineeringMotion";
 import { services } from "@/lib/data";
 
 interface ServicesPreviewProps {
@@ -20,6 +21,7 @@ export default function ServicesPreview({
   return (
     <section className="section" id="expertise">
       <Container>
+        <EngineeringMotion />
         <Reveal className="section-top">
           <div>
             <p className="eyebrow">Our expertise</p>
@@ -43,6 +45,7 @@ export default function ServicesPreview({
               <Link
                 href={`/services/${s.slug}`}
                 className="service-card"
+                data-tilt=""
                 aria-label={`View details for ${s.title}`}
               >
                 <div className="service-card-content">
@@ -59,7 +62,7 @@ export default function ServicesPreview({
                 <div className="service-card-image">
                   <Image
                     src={s.image}
-                    alt={s.title + " — N&M Engineering service"}
+                    alt={s.alt}
                     fill
                     sizes={
                       isFeatured

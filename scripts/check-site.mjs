@@ -12,12 +12,12 @@ const routes = [
   "/privacy",
   "/terms",
   ...[
-    "design-build",
-    "house-plans",
-    "3d-visualization",
-    "renovation",
-    "boq-estimation",
+    "architectural-design",
+    "structural-drawings",
+    "quantity-surveying",
+    "engineering-consultancy",
     "landscaping",
+    "interior-design",
   ].map((s) => "/services/" + s),
 ];
 const links = new Set();
@@ -46,6 +46,14 @@ for (const route of routes) {
   assert.match(html, /<meta name="description" content="[^"]+"/);
   assert.match(html, /<title>[^<]+<\/title>/);
   assert.match(html, /application\/ld\+json/);
+  if (route === "/" || route === "/projects") {
+    assert.match(visible, /aria-label="Filter projects by status"/);
+    for (const status of ["Completed", "Ongoing"]) {
+      assert.ok(
+        visible.replace(/<!--.*?-->/gs, "").includes(status + " Projects"),
+      );
+    }
+  }
   assert.equal(res.headers.get("x-content-type-options"), "nosniff");
   for (const match of visible.matchAll(/href="(\/[^"]*)"/g))
     links.add(match[1].replaceAll("&amp;", "&").split("#")[0]);
@@ -71,10 +79,22 @@ for (const asset of assets)
     200,
     "Broken asset: " + asset,
   );
+for (const old of [
+  "design-build",
+  "house-plans",
+  "boq-estimation",
+  "renovation",
+  "3d-visualization",
+]) {
+  const res = await fetch(origin + "/services/" + old);
+  assert.ok(res.redirected && res.ok, old);
+}
 for (const missing of ["/not-a-real-page", "/services/not-a-service"])
   assert.equal((await fetch(origin + missing)).status, 404, missing);
 for (const asset of [
   "/social.jpg",
+  "/Image/Concepts/social-villa.jpg",
+  "/Image/Concepts/villa.webp",
   "/icon.png",
   "/apple-icon.png",
   "/robots.txt",

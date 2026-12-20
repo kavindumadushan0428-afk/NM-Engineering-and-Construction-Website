@@ -66,7 +66,11 @@ export default function VRComingSoonModal() {
 
       // Close mobile nav dialog immediately if this link was inside it
       const parentDialog = anchor.closest("dialog");
-      if (parentDialog && parentDialog !== dialogRef.current && parentDialog.open) {
+      if (
+        parentDialog &&
+        parentDialog !== dialogRef.current &&
+        parentDialog.open
+      ) {
         parentDialog.close();
       }
 
@@ -137,9 +141,7 @@ export default function VRComingSoonModal() {
 
         <div className="vr-modal-body">
           <p className="eyebrow mb-2">VR Experience</p>
-          <h2 id="vr-modal-title">
-            Step inside your future home.
-          </h2>
+          <h2 id="vr-modal-title">Step inside your future home.</h2>
           <p id="vr-modal-desc" className="vr-modal-desc">
             Our immersive virtual reality home-planning experience is currently
             in development. Soon you’ll be able to walk through your spaces,
@@ -155,11 +157,11 @@ export default function VRComingSoonModal() {
 
           <div className="vr-modal-actions">
             <Link
-              href="/book-consultation?service=3D%20Visualization"
+              href="/vr-experience#vr-inquiry"
               className="button primary"
               onClick={closeModal}
             >
-              Book a 3D consultation <Arrow size={14} />
+              Register interest <Arrow size={14} />
             </Link>
             <button
               type="button"

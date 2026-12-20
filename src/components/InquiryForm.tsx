@@ -14,10 +14,12 @@ export default function InquiryForm({
   kind = "contact",
   emailEnabled = false,
   initialService = "",
+  heading,
 }: {
   kind?: InquiryKind;
   emailEnabled?: boolean;
   initialService?: string;
+  heading?: string;
 }) {
   const [state, setState] = useState<
     "idle" | "sending" | "sent" | "draft" | "error"
@@ -91,7 +93,7 @@ export default function InquiryForm({
       if (!res.ok)
         throw new Error(
           body.error ||
-          "We could not send your inquiry. Please try again or contact us directly.",
+            "We could not send your inquiry. Please try again or contact us directly.",
         );
       setState("sent");
       setMessage(
@@ -109,7 +111,7 @@ export default function InquiryForm({
   }
   return (
     <div className="form-panel">
-      <h2>{title}</h2>
+      <h2>{heading ?? title}</h2>
       <p className="form-note">
         {emailEnabled
           ? "Share a few details and our team will be in touch."
@@ -117,8 +119,10 @@ export default function InquiryForm({
         Required fields are marked *.
       </p>
       <form
+        method="post"
         onSubmit={submit}
         onChange={() => {
+          setDraft("");
           keyRef.current = "";
           if (state === "draft" || state === "error") {
             setState("idle");
@@ -293,11 +297,7 @@ export default function InquiryForm({
                 </a>
                 <a
                   className="button outline"
-                  href={
-                    company.whatsapp +
-                    "?text=" +
-                    encodeURIComponent(draft)
-                  }
+                  href={company.whatsapp + "?text=" + encodeURIComponent(draft)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -311,6 +311,9 @@ export default function InquiryForm({
           </div>
         )}
         <noscript>
+          <style>
+            {".form-panel fieldset,.form-panel .form-note{display:none}"}
+          </style>
           <p>
             Use <a href={"mailto:" + company.email}>{company.email}</a> or call{" "}
             {company.phone} to make your inquiry.

@@ -23,7 +23,7 @@ const valid = {
   name: "Test Visitor",
   email: "test@example.com",
   phone: "+94 70 000 0000",
-  service: "House Plans",
+  service: "Architectural Design",
   location: "Kegalle",
   message: "This is a local QA inquiry, not a real project.",
   budget: "",
@@ -36,7 +36,7 @@ const valid = {
 test("valid inquiries are trimmed and retain their project details", () => {
   const r = validateInquiry({ ...valid, name: " Test Visitor " });
   assert.equal(r.data.name, "Test Visitor");
-  assert.match(inquiryText(r.data), /House Plans/);
+  assert.match(inquiryText(r.data), /Architectural Design/);
 });
 test("rejects malformed data, header injection, bots and missing consent", () => {
   for (const v of [

@@ -9,11 +9,5 @@ export default function Container({
   children,
   className = "",
 }: ContainerProps) {
-  return (
-    <div
-      className={`mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 ${className}`}
-    >
-      {children}
-    </div>
-  );
+  return <div className={`site-width ${className}`}>{children}</div>;
 }

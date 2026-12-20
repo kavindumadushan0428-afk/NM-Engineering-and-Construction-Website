@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1200" viewBox="0 0 880 600" fill="none" stroke="#383633" stroke-width="1.4">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" stroke-width="1" opacity=".34"/>
+    </pattern>
+    <pattern id="cut" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5L5 0" stroke-width=".9"/>
+    </pattern>
+    <g id="door">
+      <path d="M0 0V-52H3V0"/>
+      <path d="M3-52A52 52 0 0 1 52 0" stroke-width="1.1"/>
+    </g>
+    <g id="window">
+      <path d="M0 0H100V10H0ZM0 5H100M50 0V10"/>
+    </g>
+    <g id="mark" stroke="#bd272b">
+      <path d="M-5 5L5-5" stroke-width="2.7"/>
+    </g>
+    <g id="chair">
+      <rect width="28" height="26" rx="5"/>
+      <path d="M0 7H28"/>
+    </g>
+    <g id="pier" fill="#383633" stroke="none"><path d="M-7-7H7V7H-7Z"/></g>
+  </defs>
+  <path fill="url(#grid)" stroke="none" d="M0 0H880V600H0Z"/>
+  <g opacity=".6" stroke-width="1" stroke-dasharray="16 5 3 5">
+    <path d="M120 0V600M360 0V600M560 0V600M760 0V600M0 120H880M0 320H880M0 480H880"/>
+  </g>
+  <!-- Wall sections, glazing and openings -->
+  <g fill="url(#cut)" stroke-width="2.2">
+    <path d="M115 115H190V125H125V195H115ZM290 115H410V125H290ZM510 115H610V125H510ZM710 115H765V200H755V125H710Z"/>
+    <path d="M115 295H125V475H190V485H115ZM290 475H440V485H290ZM492 475H610V485H492ZM710 475H755V300H765V485H710Z"/>
+    <path d="M355 125H365V246H355ZM355 298H365V315H407V325H365V475H355V325H333V315H355ZM125 315H281V325H125Z"/>
+    <path d="M555 125H565V315H622V325H555ZM674 315H755V325H674Z"/>
+  </g>
+  <use href="#window" x="190" y="115"/><use href="#window" x="410" y="115"/>
+  <use href="#window" x="610" y="115"/><use href="#window" x="190" y="475"/>
+  <use href="#window" x="610" y="475"/>
+  <use href="#window" transform="translate(125 195) rotate(90)"/>
+  <use href="#window" transform="translate(765 200) rotate(90)"/>
+  <use href="#door" x="281" y="315"/><use href="#door" x="622" y="315"/>
+  <use href="#door" x="440" y="475"/><use href="#door" transform="translate(365 298) rotate(-90)"/>
+  <!-- Stair, treads and landing -->
+  <path d="M382 146H529V232H382ZM382 189H492V146M492 189V232M393 146V232M404 146V232M415 146V232M426 146V232M437 146V232M448 146V232M459 146V232M470 146V232M481 146V232"/>
+  <path stroke="#bd272b" d="M390 210H510V168H390M400 163L390 168L400 173"/>
+  <!-- Furnishings and clearances -->
+  <path d="M145 167H279V264H145ZM145 167V264M178 167V264M183 167V264M153 175H171V211H153ZM153 220H171V256H153ZM145 132H173V160H145ZM145 271H173V299H145Z"/>
+  <rect x="605" y="173" width="100" height="72" rx="4"/>
+  <use href="#chair" x="616" y="151"/><use href="#chair" x="664" y="151"/>
+  <use href="#chair" transform="translate(644 267) rotate(180)"/><use href="#chair" transform="translate(692 267) rotate(180)"/>
+  <path d="M584 356H732V411H584ZM595 356V411M721 356V411M595 367H721M637 367V411M679 367V411M606 426H710V454H606Z"/>
+  <path d="M146 346H215V452H146ZM146 380H215M146 417H215M236 349H325V376H236ZM236 386H325V455H236Z"/>
+  <g stroke="#bd272b" stroke-width="1">
+    <path d="M120 103V26M360 103V58M560 103V58M760 103V26M102 40H778M102 74H778M101 120H44M101 320H44M101 480H44M64 102V498M120 501V552M360 501V552M760 501V552M102 536H778"/>
+    <use href="#mark" x="120" y="40"/><use href="#mark" x="760" y="40"/>
+    <use href="#mark" x="120" y="74"/><use href="#mark" x="360" y="74"/><use href="#mark" x="560" y="74"/><use href="#mark" x="760" y="74"/>
+    <use href="#mark" x="64" y="120"/><use href="#mark" x="64" y="320"/><use href="#mark" x="64" y="480"/>
+    <use href="#mark" x="120" y="536"/><use href="#mark" x="360" y="536"/><use href="#mark" x="760" y="536"/>
+  </g>
+  <use href="#pier" x="120" y="120"/><use href="#pier" x="360" y="120"/><use href="#pier" x="560" y="120"/><use href="#pier" x="760" y="120"/>
+  <use href="#pier" x="120" y="320"/><use href="#pier" x="360" y="320"/><use href="#pier" x="560" y="320"/><use href="#pier" x="760" y="320"/>
+  <use href="#pier" x="120" y="480"/><use href="#pier" x="360" y="480"/><use href="#pier" x="760" y="480"/>
+</svg>

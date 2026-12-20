@@ -1,219 +1,217 @@
-// Shared data for N&M Engineering Services & Construction
-
-export const projects = [
+// Illustrations are separate from the client work in projects.ts.
+export const designStudies = [
   {
     id: 1,
-    title: "Modern Tropical Home",
-    status: "Completed",
-    location: "Rambukkana",
-    description:
-      "A contemporary tropical residence designed for cross-ventilation, shaded verandas, and year-round indoor-outdoor comfort.",
+    title: "Courtyard house",
+    category: "Architecture",
     image: "/Image/Projects/project-1.webp",
-    category: "New Build",
-    scope: "Architectural Design & Full Construction",
+    alt: "Two-storey home with timber screens and a sheltered entrance",
+    description:
+      "A deep canopy shelters the front door while vertical timber screens soften the afternoon sun.",
+    service: "architectural-design",
   },
   {
     id: 2,
-    title: "Two-Storey Residence",
-    status: "Completed",
-    location: "Kegalle",
-    description:
-      "A thoughtfully proportioned two-storey family home maximizing natural daylight and privacy on a compact residential plot.",
+    title: "Garden approach",
+    category: "Landscape",
     image: "/Image/Projects/project-2.webp",
-    category: "New Build",
-    scope: "House Plans, Structural Engineering & Build",
+    alt: "Stepping stones crossing a lawn between a palm and a tall hedge",
+    description:
+      "Staggered paving and a low wall guide the approach and screen the living room from the street.",
+    service: "landscaping",
   },
   {
     id: 3,
-    title: "Compact Family Home",
-    status: "Ongoing",
-    location: "Kegalle Area",
-    description:
-      "A space-efficient family layout built around practical daily circulation, open living areas, and long-term durability.",
+    title: "Veranda house",
+    category: "Architecture",
     image: "/Image/Projects/project-3.webp",
-    category: "New Build",
-    scope: "Custom Planning & On-Site Construction",
+    alt: "Glazed corner overlooking a garden under wide roof overhangs",
+    description:
+      "A shaded veranda wraps a glazed corner, giving the living space a longer view across the garden.",
+    service: "architectural-design",
   },
   {
     id: 4,
-    title: "Hillside Structural Extension",
-    location: "Mawanella",
-    category: "Renovation",
-    status: "Ongoing",
-    description:
-      "A carefully engineered structural expansion integrating an elevated viewing terrace and modernized living wing into an existing home.",
+    title: "Hillside extension",
+    category: "Structure",
     image: "/Image/Services/Renovation.webp",
-    scope: "Structural Reinforcement & Extension",
+    alt: "Tiled roof and a timber balcony above exposed masonry",
+    description:
+      "A study of how an upper balcony can provide cover for an existing ground-floor entrance.",
+    service: "structural-drawings",
   },
   {
     id: 5,
-    title: "Courtyard Residence & Garden",
-    location: "Rambukkana",
-    category: "Design & Build",
-    status: "Completed",
-    description:
-      "A private family residence where interior living spaces open seamlessly onto a landscaped courtyard and shaded perimeter garden.",
+    title: "Pocket garden",
+    category: "Landscape",
     image: "/Image/Services/Landscaping.webp",
-    scope: "End-to-End Design, Build & Landscaping",
+    alt: "A narrow planted path beside a timber deck",
+    description:
+      "A narrow side yard becomes a shaded route between the front gate and the rear terrace.",
+    service: "landscaping",
   },
   {
     id: 6,
-    title: "Contemporary Family Villa",
-    location: "Kandy Road, Kegalle",
-    category: "Design & Build",
-    status: "Ongoing",
+    title: "Open living room",
+    category: "Interiors",
+    image: "/Image/Concepts/living.webp",
+    alt: "A timber-lined sitting room facing a planted courtyard",
     description:
-      "An architectural residence planned with 3D spatial modeling and full BOQ cost control from initial foundation to roof structure.",
-    image: "/Image/Services/3D.webp",
-    scope: "3D Visualization, BOQ & Turnkey Build",
+      "The sofa faces the courtyard and leaves a clear path between the seating area and the open doors.",
+    service: "interior-design",
   },
 ];
 
 export const services = [
   {
     id: 1,
-    slug: "design-build",
-    title: "Design & Build",
-    shortDesc: "Complete end-to-end project support from planning to handover.",
+    slug: "architectural-design",
+    title: "Architectural Design",
+    image: "/Image/Projects/project-3.webp",
+    alt: "Tropical house with deep eaves and shaded balconies",
+    shortDesc: "House plans shaped by your site, daily routines and budget.",
+    introduction:
+      "The best place to start is your land. Where does the afternoon sun fall? Which rooms need privacy, and where would you like to see the garden?",
     fullDesc:
-      "Our comprehensive Design & Build package ensures a seamless transition from your initial ideas directly into hard architecture. We handle the architectural drafting, structural engineering, council approvals, and the complete on-site construction, providing a single point of accountability throughout the entire lifecycle of your home.",
+      "Bring your survey plan, any site photographs and a list of rooms. We work through orientation, circulation and room sizes with you before developing the agreed layout into drawings.",
     features: [
-      "Architectural Drafting",
-      "Structural Engineering",
-      "Full Construction Pipeline",
-      "Single-point Accountability",
+      "Site and brief review",
+      "Floor plans",
+      "Elevations and sections",
+      "Layout revisions",
     ],
-    icon: "design",
-    image: "/Image/Services/D&B.webp",
   },
   {
     id: 2,
-    slug: "house-plans",
-    title: "House Plans",
-    shortDesc:
-      "Practical plans designed around your land, lifestyle and budget.",
-    fullDesc:
-      "Great construction starts with grounded, practical plans. We focus heavily on space-efficiency, natural light, and structural integrity. Whether working with massive estate lots or compact urban spaces, our floor plans are meticulously designed to maximize utility and perfectly match your family's daily lifestyle.",
-    features: [
-      "Custom Layout Planning",
-      "Space Utilization Optimization",
-      "Vastu/Fengshui Compliance Available",
-      "Council Approval Packages",
-    ],
-    icon: "build",
+    slug: "structural-drawings",
+    title: "Structural Drawings",
     image: "/Image/Services/Plan.webp",
+    alt: "Drawing set and measuring tools spread across a drafting table",
+    shortDesc: "Foundation, column, beam and slab details for your building.",
+    introduction:
+      "A structural drawing connects the spaces in your floor plan to the elements that support them. We coordinate the positions of columns, beams and openings with the proposed layout.",
+    fullDesc:
+      "Share your architectural plans and any available site or soil information. We’ll identify what needs investigation and agree the drawing scope before detailing begins.",
+    features: [
+      "Foundation layouts",
+      "Column details",
+      "Beam and slab layouts",
+      "Reinforcement details",
+    ],
   },
   {
     id: 3,
-    slug: "3d-visualization",
-    title: "3D Visualization",
-    shortDesc: "Realistic 3D views to help you understand your future space.",
+    slug: "quantity-surveying",
+    title: "Quantity Surveying",
+    image: "/Image/Services/BOQ.webp",
+    alt: "Cost estimates, drawings and calculator on a work table",
+    shortDesc:
+      "Bills of quantities and estimates to compare costs before you build.",
+    introduction:
+      "A single price can hide important differences in scope. A bill of quantities (BOQ) breaks the work into measurable items so you can compare quotations on the same basis.",
     fullDesc:
-      "Remove the guesswork before breaking ground. Our 3D visualization services allow you to virtually walk through your future home. We render accurate exterior facades, interior layouts, lighting simulations, and material finishes so you can make confident decisions before purchasing any physical materials.",
+      "Send your latest drawings and preferred finishes. We review what can be measured, flag missing specifications and explain which allowances could change as the design develops.",
     features: [
-      "Photorealistic Rendering",
-      "Material & Lighting Simulation",
-      "Virtual Walkthroughs",
-      "Exterior & Interior Perspectives",
+      "Quantity take-offs",
+      "Bills of quantities",
+      "Cost estimates",
+      "Quotation comparisons",
     ],
-    icon: "3d",
-    image: "/Image/Services/3D.webp",
   },
   {
     id: 4,
-    slug: "renovation",
-    title: "Renovation",
-    shortDesc: "Upgrade and improve existing homes and spaces.",
+    slug: "engineering-consultancy",
+    title: "Engineering Consultancy",
+    image: "/Image/Services/D&B.webp",
+    alt: "Two people reviewing construction on the upper floor of a concrete frame",
+    shortDesc:
+      "Technical guidance for new buildings, extensions and renovations.",
+    introduction:
+      "An existing building, sloping site or change to a plan can raise questions that a drawing alone cannot answer. Start with the decision you need to make.",
     fullDesc:
-      "Need to modernize an aging space or add another wing to your home? We execute complex structural renovations and vertical/horizontal extensions. We specialize in safely integrating modern architectural frameworks with existing foundational structures without compromising the integrity of your home.",
+      "Share site photographs, previous drawings and the proposed change. We can discuss options, identify where an inspection is needed and outline the next steps for your project.",
     features: [
-      "Vertical Extensions",
-      "Structural Reinforcement",
-      "Interior Modernization",
-      "Space Repurposing",
+      "Project brief review",
+      "Site constraints",
+      "Drawing coordination",
+      "Renovation guidance",
     ],
-    icon: "renovation",
-    image: "/Image/Services/Renovation.webp",
   },
   {
     id: 5,
-    slug: "boq-estimation",
-    title: "BOQ & Estimation",
-    shortDesc: "Clear quantities and cost estimates for better planning.",
+    slug: "landscaping",
+    title: "Landscaping",
+    image: "/Image/Services/Landscaping.webp",
+    alt: "Tropical planting beside a garden path and terrace",
+    shortDesc:
+      "Planting, paths and outdoor spaces that connect home and garden.",
+    introduction:
+      "A garden starts at the threshold. We consider how you enter, where water travels after rain and which outdoor areas need shade during the day.",
     fullDesc:
-      "Financial predictability is critical in construction. We provide completely transparent, highly accurate Bills of Quantities (BOQ) and meticulous cost estimations. Knowing the exact volume of materials and projected labor costs protects you from unexpected expenses and helps secure bank approvals easily.",
+      "A site plan and photographs of existing trees help us plan paths, planted edges and places to sit. We also discuss the time you want to spend maintaining your garden.",
     features: [
-      "Material Quantification",
-      "Labor Cost Projection",
-      "Bank Loan Documentation",
-      "Transparent Budgeting",
+      "Garden layouts",
+      "Planting concepts",
+      "Paths and paving",
+      "Outdoor living areas",
     ],
-    icon: "boq",
-    image: "/Image/Services/BOQ.webp",
   },
   {
     id: 6,
-    slug: "landscaping",
-    title: "Landscaping",
-    shortDesc: "Complete the space around your home.",
+    slug: "interior-design",
+    title: "Interior Design",
+    image: "/Image/Concepts/living.webp",
+    alt: "Light-filled living room with timber ceiling and courtyard views",
+    shortDesc: "Room layouts, lighting and finishes for the way you live.",
+    introduction:
+      "A room should make everyday tasks easier. We start with how you use the space, the furniture you want to keep and where you need light or storage.",
     fullDesc:
-      "A well-designed home extends beyond its walls. We help plan practical outdoor spaces that complement the home and make better use of the surrounding environment, ensuring a cohesive architectural flow.",
+      "Bring room measurements, photographs and examples of materials you like. We’ll explore furniture positions, circulation, surface finishes and lighting together.",
     features: [
-      "Garden Planning",
-      "Outdoor Space Optimization",
-      "Hardscaping Concepts",
-      "Property Cohesion",
+      "Furniture layouts",
+      "Material selection",
+      "Lighting concepts",
+      "Storage planning",
     ],
-    icon: "design",
-    image: "/Image/Services/Landscaping.webp",
   },
 ];
 
 export const values = [
   {
-    title: "Honest Communication",
+    title: "Local knowledge",
     description:
-      "We keep things clear, simple and transparent from start to finish. You always know what's happening with your project.",
-    icon: "chat",
+      "Based in Rambukkana, we can discuss how access, rain and afternoon sun affect your site.",
   },
   {
-    title: "Practical Design",
+    title: "Drawings you can follow",
     description:
-      "Good design should look nice and be easy to build. We focus on designs that work in real life, not just on paper.",
-    icon: "design",
+      "We walk through the plans with you so you can check room sizes and ask for changes before work starts.",
   },
   {
-    title: "Quality Workmanship",
+    title: "Costs you can compare",
     description:
-      "We take pride in doing things properly, with care and responsibility at every step of the construction process.",
-    icon: "quality",
+      "Itemised quantities help you see where the budget goes and compare material choices.",
   },
 ];
-
 export const processSteps = [
   {
     number: "01",
-    title: "Understand",
-    description: "We listen to your ideas, needs, and budget.",
+    title: "Consultation",
+    description: "Tell us about your site, budget and priorities.",
   },
   {
     number: "02",
-    title: "Plan & Design",
-    description: "We create practical designs and a clear plan.",
+    title: "Project scope",
+    description: "Agree on deliverables, fees and timing.",
   },
   {
     number: "03",
-    title: "Estimate",
-    description: "We provide a transparent estimate and scope.",
+    title: "Design review",
+    description: "Walk through the layout and refine the details.",
   },
   {
     number: "04",
-    title: "Build",
-    description: "We build with care, quality, and regular updates.",
-  },
-  {
-    number: "05",
-    title: "Handover",
-    description: "We hand over a space you'll be proud to live in.",
+    title: "Final drawings",
+    description: "Receive the agreed drawings and supporting documents.",
   },
 ];

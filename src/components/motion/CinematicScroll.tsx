@@ -105,6 +105,7 @@ export default function CinematicScroll() {
             };
             main.addEventListener("focusin", revealFocused);
 
+            let resize: ResizeObserver | undefined;
             const hero = main.querySelector<HTMLElement>(
               "[data-architecture-hero]",
             );
@@ -127,63 +128,24 @@ export default function CinematicScroll() {
                   },
                 );
               }
-              const drawing =
-                main.querySelector<SVGSVGElement>("[data-elevation]");
-              if (drawing) {
-                gsap.fromTo(
-                  drawing.querySelectorAll("path"),
-                  { strokeDasharray: 1, strokeDashoffset: 1 },
-                  {
-                    strokeDashoffset: 0,
-                    stagger: 0.33,
-                    duration: 1,
-                    ease: "none",
+              main
+                .querySelectorAll<HTMLElement>("[data-service-image]")
+                .forEach((image) => {
+                  gsap.from(image, {
+                    clipPath: "inset(0 0 20% 0)",
+                    duration: 0.85,
+                    ease: "power3.out",
+                    clearProps: "clipPath",
                     scrollTrigger: {
-                      trigger: drawing,
-                      start: "top 95%",
-                      end: "bottom 46%",
-                      scrub: 0.35,
+                      trigger: image,
+                      start: "top 96%",
+                      once: true,
                     },
-                  },
-                );
-              }
-              main
-                .querySelectorAll<HTMLElement>("#process li")
-                .forEach((step) => {
-                  gsap.fromTo(
-                    step,
-                    { "--progress": 0 },
-                    {
-                      "--progress": 1,
-                      ease: "none",
-                      scrollTrigger: {
-                        trigger: step,
-                        start: "top 85%",
-                        end: "bottom 63%",
-                        scrub: 0.25,
-                      },
-                    },
-                  );
+                  });
                 });
-              main
-                .querySelectorAll<HTMLElement>("[data-concept]")
-                .forEach((card, i) => {
-                  gsap.fromTo(
-                    card.querySelector("img"),
-                    { scale: 1.16, yPercent: fine ? -6 : 0 },
-                    {
-                      scale: fine ? 1.14 : 1,
-                      yPercent: fine ? 6 : 0,
-                      ease: "none",
-                      scrollTrigger: {
-                        trigger: card,
-                        start: "top bottom",
-                        end: fine ? "bottom top" : "center center",
-                        scrub: 0.4 + i * 0.1,
-                      },
-                    },
-                  );
-                });
+              const size = new ResizeObserver(refresh);
+              size.observe(main);
+              resize = size;
             }
             if (desktop) {
               // Move whole frames: image size, object-fit and crop stay untouched.
@@ -206,7 +168,10 @@ export default function CinematicScroll() {
                   });
                 });
             }
-            return () => main.removeEventListener("focusin", revealFocused);
+            return () => {
+              resize?.disconnect();
+              main.removeEventListener("focusin", revealFocused);
+            };
           },
           main,
         );
@@ -220,15 +185,22 @@ export default function CinematicScroll() {
     }
 
     const start = () => {
+      if (
+        window.scrollY === 0 &&
+        document.querySelector("[data-architecture-hero]")
+      )
+        return;
       void initialize();
     };
     const observer = new MutationObserver(start);
     observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("scroll", start, { once: true, passive: true });
     preference.addEventListener("change", start);
     start();
     return () => {
       disposed = true;
       observer?.disconnect();
+      window.removeEventListener("scroll", start);
       preference.removeEventListener("change", start);
       release?.();
     };

@@ -1,8 +1,6 @@
-# N&M Engineering Services & Construction
+# N&M Engineering Services
 
-A Next.js 16.3 App Router site preserving N&M’s original logo, red brand colour, service content and architectural imagery. The site includes all six service pages, the project portfolio, contact and consultation forms, and an on-demand 3D house preview.
-
-The light design uses white glass surfaces, black typography and the logo's red (#C02729), with responsive editorial layouts, restrained pointer depth and scroll reveals. Reduced-motion preferences disable decorative movement. Service detail pages share one component to keep layouts and accessibility consistent.
+Next.js 16.3 App Router website for N&M in Rambukkana, Sri Lanka. The [flagship handoff](FLAGSHIP.md) describes the current release candidate, visual assets and testing. Older QA and launch notes document earlier versions.
 
 ## Run locally
 
@@ -45,11 +43,11 @@ npm run build
 
 Preflight deliberately fails without a real HTTPS origin. Local previews without a configured domain use `noindex` and a disallowing robots file rather than publishing fabricated URLs. Rebuild after setting or changing the public domain. Preview deployments should omit the public domain and email credentials unless intentionally testing the configured release.
 
-The existing company phone, email, location and social profiles are centralized in `src/lib/site.ts`. The map link is a regional search for Rambukkana, not an invented office pin. Existing project descriptions and status information are retained in `src/lib/data.ts`; some projects share the original supplied images. Confirm their accuracy, image rights and current status before publication. No company statistics or customer reviews have been invented.
+Company details live in `src/lib/site.ts`. The map opens an address search. Add approved completed and ongoing work in `src/lib/projects.ts` using the [project instructions](FLAGSHIP.md#adding-project-photos-and-progress-updates). The six services and separate design illustrations live in `src/lib/data.ts`. Keep future VR features separate from available services. Check permissions for the supplied imagery before publishing.
 
 ## Inquiry forms
 
-The same validated form handles contact, consultation and VR-interest inquiries.
+The same validated form handles homepage and contact inquiries, consultation requests and VR-interest inquiries.
 
 - Without email credentials, the form explicitly prepares a `mailto:` draft. The visitor must review and send it from their email app. The page never says the inquiry was sent.
 - With both email variables present, `/api/inquiry` validates the request on the server and sends it through [Resend’s email API](https://resend.com/docs/api-reference/emails/send-email). Success is displayed only after provider acceptance. This does not guarantee final inbox delivery.
@@ -68,7 +66,7 @@ This site needs a Next.js-compatible Node runtime because it uses route handlers
 
 **Node hosting:** install with `npm ci`, build with `npm run build`, then run `npm start` behind an HTTPS reverse proxy. Preserve `.next`, `public`, `package.json`, `package-lock.json` and production dependencies. Set the port with `npm start -- --port 3000`. Configure process restart, HTTPS, logs and edge request limits at the host.
 
-Builds download the existing Geist font through `next/font/google`; the resulting font is self-hosted at runtime. The build environment needs access to Google Fonts. There are no remote photography or HDR dependencies at runtime. The 3D module and local model are loaded only when the visitor activates the preview.
+Builds download Manrope and Libre Baskerville through `next/font/google`; the resulting font is self-hosted at runtime. The build environment needs access to Google Fonts. There are no remote photography or HDR dependencies at runtime. The procedural construction module loads as its section approaches. The separate floor-plan viewer downloads its GLB only after activation.
 
 ## Design and accessibility
 
@@ -78,6 +76,4 @@ The mobile menu uses a native modal dialog for focus containment and Escape hand
 
 ## Verification and remaining launch inputs
 
-The current release assessment is in [LAUNCH-READINESS.md](LAUNCH-READINESS.md), including measured before/after Lighthouse results, dependency advisories, an inactive analytics plan and a launch checklist. Next.js is patched to 16.3.8. Run the release preflight before building for a public domain; a successful local build alone does not enable indexing.
-
-See `QA.md` for the checked routes, viewports and environment limitations. This workspace is not publicly deployed. A real production domain is still required; server email sending additionally requires a verified sender and API key. The site is usable in the clearly labeled email-draft mode without those email credentials.
+See [FLAGSHIP.md](FLAGSHIP.md) for test results and launch requirements. For public deployment, configure the actual HTTPS origin, run the release preflight and rebuild. Direct email sending also needs a verified sender and API key.

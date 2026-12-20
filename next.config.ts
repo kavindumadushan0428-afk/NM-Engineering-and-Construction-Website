@@ -4,6 +4,35 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   images: { formats: ["image/avif", "image/webp"] },
+  async redirects() {
+    return [
+      {
+        source: "/services/house-plans",
+        destination: "/services/architectural-design",
+        permanent: true,
+      },
+      {
+        source: "/services/boq-estimation",
+        destination: "/services/quantity-surveying",
+        permanent: true,
+      },
+      {
+        source: "/services/design-build",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/services/renovation",
+        destination: "/services/engineering-consultancy",
+        permanent: true,
+      },
+      {
+        source: "/services/3d-visualization",
+        destination: "/projects",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

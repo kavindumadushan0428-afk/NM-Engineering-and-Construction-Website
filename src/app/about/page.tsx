@@ -32,9 +32,9 @@ export default function About() {
                 with listening.
               </h2>
               <p className="body-copy">
-                We’re N&M Engineering Services & Construction, based in
-                Rambukkana, Kegalle. We bring planning, engineering and
-                construction together with personal attention at every stage.
+                We’re N&M Engineering Services, based in Rambukkana, Kegalle. We
+                bring planning, engineering and cost planning together with
+                personal attention at every stage.
               </p>
               <p className="body-copy">
                 Our work focuses on practical homes, thoughtful renovations and
@@ -79,14 +79,13 @@ export default function About() {
             <div>
               <p className="eyebrow">How we work</p>
               <h2 className="section-heading">
-                Five clear stages.
+                Four clear stages.
                 <br />
-                From sketch to handover.
+                From brief to drawings.
               </h2>
             </div>
             <p className="body-copy">
-              Every project follows a structured, transparent workflow so you can
-              plan budgets and decisions with complete confidence.
+              Here’s how we prepare a drawing set for your home.
             </p>
           </div>
           <div className="process-grid">

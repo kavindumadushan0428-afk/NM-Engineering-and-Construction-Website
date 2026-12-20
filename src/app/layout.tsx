@@ -1,13 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Manrope, Libre_Baskerville } from "next/font/google";
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import LightWake from "@/components/motion/LightWake";
 import VRComingSoonModal from "@/components/ui/VRComingSoonModal";
 import { company, siteUrl, description } from "@/lib/site";
 import "./globals.css";
-const geist = Geist({
-  variable: "--font-geist-sans",
+const display = Libre_Baskerville({
+  weight: "700",
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  subsets: ["latin"],
+  display: "swap",
+});
+const body = Manrope({
+  variable: "--font-body-face",
   subsets: ["latin"],
   display: "swap",
 });
@@ -25,13 +33,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "GeneralContractor",
+    "@type": "LocalBusiness",
     name: company.name,
     description,
     telephone: company.phone,
     email: company.email,
     address: {
       "@type": "PostalAddress",
+      streetAddress: "696/2 Kegalle Road",
+      postalCode: "71100",
       addressLocality: "Rambukkana",
       addressRegion: "Kegalle",
       addressCountry: "LK",
@@ -42,17 +52,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       ? {
           url: siteUrl,
           logo: siteUrl + "/Image/Logo/nm-logo-web.png",
-          image: siteUrl + "/social.jpg",
+          image: siteUrl + "/Image/Concepts/social-villa.jpg",
         }
       : {}),
   };
   return (
-    <html lang="en">
-      <body className={geist.variable}>
+    <html lang="en" className={body.variable + " " + display.variable}>
+      <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <Navbar />
+        <LightWake />
         {children}
         <Footer />
         <VRComingSoonModal />

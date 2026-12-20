@@ -1,98 +1,154 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { FiHome, FiLayers, FiGrid, FiTool } from "react-icons/fi";
+import {
+  LuHouse,
+  LuLayers,
+  LuCalculator,
+  LuArmchair,
+  LuArrowUpRight,
+  LuPhone,
+  LuArrowRight,
+} from "react-icons/lu";
 import InquiryForm from "@/components/InquiryForm";
-import ScrollHouseExperience from "@/components/three/ScrollHouseExperience";
+import BuildStory from "@/components/three/BuildStory";
+import EngineeringMotion from "@/components/motion/EngineeringMotion";
+import PortfolioCatalog from "@/components/sections/PortfolioCatalog";
 import Reveal from "@/components/ui/Reveal";
 import { company, pageMetadata, description } from "@/lib/site";
-import { services, processSteps, projects } from "@/lib/data";
+import { services, values, processSteps } from "@/lib/data";
 import s from "./home.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata(
-  "House plans, engineering & construction in Kegalle | N&M",
+  "Architectural Design & Engineering in Rambukkana",
   description,
   "/",
 );
-
-const capabilities = [
-  { Icon: FiHome, label: "House plans", slug: "house-plans" },
-  { Icon: FiLayers, label: "Design & build", slug: "design-build" },
-  { Icon: FiGrid, label: "BOQ & costs", slug: "boq-estimation" },
-  { Icon: FiTool, label: "Renovation", slug: "renovation" },
+const expertise = [
+  { Icon: LuHouse, label: "Design", slug: "architectural-design" },
+  { Icon: LuLayers, label: "Structures", slug: "structural-drawings" },
+  { Icon: LuCalculator, label: "Costs", slug: "quantity-surveying" },
+  { Icon: LuArmchair, label: "Interiors", slug: "interior-design" },
 ];
 const questions = [
   [
     "Where do you work?",
-    "We work on site in Kegalle and nearby areas. Online design and BOQ consultations are available across Sri Lanka.",
+    "Our office is in Rambukkana. We visit sites in Kegalle and nearby areas, and offer online design and quantity surveying consultations across Sri Lanka.",
   ],
   [
-    "What should I bring?",
-    "Start with your site location, the rooms you need and a rough budget. Share any existing plans or reference images when we speak.",
+    "What should I bring to a consultation?",
+    "Your site location, a rough budget and a list of rooms are enough for a first discussion. Bring a survey plan or photographs if you have them.",
   ],
   [
-    "How do I get an estimate?",
-    "Tell us what you want to build or change. We’ll discuss the scope and what drawings or measurements we need to price the work.",
+    "Can I request just a bill of quantities?",
+    "Yes. Send us a brief description of your project and tell us which drawings are available. We’ll explain what else we need to measure the work.",
+  ],
+  [
+    "How do I get a quote?",
+    "Tell us where the site is and what you need help with. We’ll discuss the drawings, site visits and deliverables before quoting a fee.",
   ],
 ];
-
 export default function Home() {
+  const mobileHero = getImageProps({
+    src: "/Image/Projects/project-3.webp",
+    alt: "",
+    fill: true,
+    sizes: "100vw",
+  }).props;
+  const desktopHero = getImageProps({
+    src: "/Image/Concepts/villa.webp",
+    alt: "",
+    fill: true,
+    sizes: "100vw",
+  }).props;
   return (
     <main id="main-content" tabIndex={-1} className={s.home}>
+      {/* React hoists links with an href into the head. Each viewport fetches one crop. */}
+      <link
+        rel="preload"
+        as="image"
+        href={mobileHero.src}
+        fetchPriority="high"
+        imageSrcSet={mobileHero.srcSet}
+        imageSizes="100vw"
+        media="(max-width:640px)"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href={desktopHero.src}
+        fetchPriority="high"
+        imageSrcSet={desktopHero.srcSet}
+        imageSizes="100vw"
+        media="(min-width:641px)"
+      />
       <section className={s.hero} data-architecture-hero="">
-        <Image
-          src="/Image/Projects/project-2.webp"
-          fill
-          sizes="100vw"
-          loading="eager"
-          fetchPriority="high"
-          alt="Tropical two-storey residence framed by palms and a courtyard garden"
-        />
-        <div className={s.wrap}>
-          <p className={s.label}>Rambukkana · Kegalle · Sri Lanka</p>
+        <picture className={s.panorama}>
+          <source
+            media="(max-width:640px)"
+            sizes="100vw"
+            srcSet={mobileHero.srcSet}
+          />
+          <Image
+            src="/Image/Concepts/villa.webp"
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            alt="Illustration of a tropical villa with deep eaves and timber screens facing a garden"
+          />
+        </picture>
+        <div className="site-width">
+          <p className={s.location}>Rambukkana · Sri Lanka</p>
           <h1>
             <span>Architectural design</span> <em>and engineering.</em>
           </h1>
-          <p>
-            House plans, cost estimates and construction, from the first sketch
-            to handover.
-          </p>
+          <p>Plans, structural drawings and cost estimates for your project.</p>
           <div className={s.actions}>
             <a className="button primary" href="#inquiry">
-              Discuss your project ↗
+              Discuss your project <LuArrowUpRight aria-hidden="true" />
             </a>
             <a className={s.call} href={company.phoneHref}>
-              Call {company.phone}
+              <LuPhone aria-hidden="true" /> {company.phone}
             </a>
           </div>
         </div>
       </section>
-      <nav className={s.band} aria-label="Popular services">
-        <div className={s.wrap}>
-          {capabilities.map(({ Icon, label, slug }) => (
-            <Link key={slug} href={"/services/" + slug}>
+      <nav className={s.band} aria-label="Engineering expertise">
+        <div className="site-width">
+          {expertise.map(({ Icon, label, slug }) => (
+            <Link prefetch={false} key={slug} href={"/services/" + slug}>
               <Icon aria-hidden="true" />
               {label}
             </Link>
           ))}
         </div>
       </nav>
-      <section className={s.wrap} id="services">
+      <section className={s.block} id="services">
+        <EngineeringMotion />
         <p className={s.label}>What we do</p>
         <h2>Our engineering services.</h2>
         <div className={s.grid}>
           {services.map((item, i) => (
-            <Reveal key={item.slug} delay={(i % 3) * 0.07}>
-              <Link className={s.card} href={"/services/" + item.slug}>
-                <Image
-                  src={item.image}
-                  width={800}
-                  height={450}
-                  sizes="(max-width: 640px) 94vw, (max-width: 950px) 46vw, 370px"
-                  alt=""
-                />
+            <Reveal key={item.slug} delay={(i % 3) * 0.075}>
+              <Link
+                prefetch={false}
+                className={s.card}
+                data-tilt=""
+                href={"/services/" + item.slug}
+              >
+                <div data-service-image="" className={s.image}>
+                  <Image
+                    src={item.image}
+                    fetchPriority="low"
+                    fill
+                    sizes="(max-width: 640px) 92vw, (max-width: 950px) 45vw, 326px"
+                    alt={item.alt}
+                  />
+                </div>
                 <h3>
-                  {item.title} <span aria-hidden="true">↗</span>
+                  {item.title}
+                  <LuArrowUpRight aria-hidden="true" />
                 </h3>
                 <p>{item.shortDesc}</p>
               </Link>
@@ -100,53 +156,19 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className={s.tint} id="process">
-        <div className={s.wrap}>
+      <BuildStory />
+      <section className={s.block} id="capabilities">
+        <div className={s.split}>
           <div>
-            <p className={s.label}>Our process</p>
-            <h2>
-              From first brief
-              <br />
-              to handover.
-            </h2>
+            <p className={s.label}>Engineering capabilities</p>
+            <h2>From brief to final plans.</h2>
             <p>
-              Our Rambukkana team brings design, estimating and construction
-              together so you know what comes next.
+              We coordinate the layout, structural details and quantities so you
+              can see how a design change affects your budget.
             </p>
-            <Link className="button primary" href="/about">
-              Meet N&M ↗
+            <Link className="button primary" href="/book-consultation">
+              Request a consultation <LuArrowUpRight aria-hidden="true" />
             </Link>
-            <svg
-              data-elevation=""
-              className={s.elevation}
-              viewBox="0 0 420 164"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              aria-hidden="true"
-            >
-              <path
-                pathLength="1"
-                d="M6 141H414M32 146H388M52 140V80H366V140M44 80V73H376V80Z"
-              />
-              <path
-                pathLength="1"
-                d="M93 73V21H342V73M78 21V14H356V21ZM108 73V32H212V73M160 32V73M224 73V32H327V73M276 32V73"
-              />
-              <path
-                pathLength="1"
-                d="M68 140V91H167V140M101 91V140M134 91V140M180 140V91H220V140M234 140V91H350V140M263 91V140M292 91V140M321 91V140"
-              />
-              <path
-                pathLength="1"
-                d="M83 72V54H354V72M83 59H354M122 54V73M198 54V73M238 54V73M314 54V73M174 136H226M168 140H232M112 12H330"
-              />
-              <path
-                pathLength="1"
-                stroke="var(--brand)"
-                d="M52 151V163M366 151V163M48 157H370M48 161L56 153M362 161L370 153M375 14H394M375 141H394M388 9V146M384 18L392 10M384 145L392 137"
-              />
-            </svg>
           </div>
           <ol>
             {processSteps.map((step) => (
@@ -161,83 +183,79 @@ export default function Home() {
           </ol>
         </div>
       </section>
-      <div className={s.band}>
-        <div className={s.wrap}>
-          {[
-            services.length + " services",
-            processSteps.length + " stages",
-            "1 team",
-          ].map((text) => (
-            <b key={text}>{text}</b>
-          ))}
-        </div>
-      </div>
-      <section className={s.wrap} id="concepts">
-        <p className={s.label}>Selected work</p>
-        <h2>Design concepts.</h2>
-        <div className={s.grid}>
-          {projects.slice(0, 3).map((p) => (
-            <Link
-              className={s.photo}
-              data-concept=""
-              key={p.id}
-              href={"/projects#project-" + p.id}
-            >
-              <Image
-                src={p.image}
-                fill
-                sizes="(max-width: 640px) 94vw, 380px"
-                alt=""
-              />
-              <span>{p.title} ↗</span>
+      <section className={s.projects} id="projects">
+        <div className={s.block}>
+          <div className={s.row}>
+            <div>
+              <p className={s.label}>Portfolio</p>
+              <h2>Our projects.</h2>
+            </div>
+            <Link href="/projects">
+              View all projects <LuArrowRight aria-hidden="true" />
             </Link>
-          ))}
+          </div>
+          <PortfolioCatalog preview />
         </div>
-        <p className={s.note}>
-          Images illustrate design direction.{" "}
-          <Link href="/projects">View all project details →</Link>
-        </p>
-        <details className={s.demo}>
-          <summary>Explore a house in 3D</summary>
-          <ScrollHouseExperience />
-          <Link href="/vr-experience">VR walkthroughs · Coming soon ↗</Link>
-        </details>
       </section>
-      <section className={s.faq}>
-        <div className={s.wrap}>
-          <h2>Common questions.</h2>
-          <div className={s.grid}>
-            {questions.map(([q, a]) => (
-              <article className={s.card} key={q}>
-                <h3>{q}</h3>
-                <p>{a}</p>
-              </article>
+      <section className={s.block} id="about">
+        <div className={s.why}>
+          <Image
+            src="/Image/Services/Plan.webp"
+            alt="A floor plan under review beside an open sketchbook"
+            width={900}
+            height={650}
+            sizes="(max-width:800px) 92vw, 490px"
+          />
+          <div>
+            <p className={s.label}>Why N&M</p>
+            <h2>Based in Rambukkana.</h2>
+            {values.map((v) => (
+              <div key={v.title}>
+                <h3>{v.title}</h3>
+                <p>{v.description}</p>
+              </div>
             ))}
+            <Link href="/about">
+              About N&M <LuArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
-      <section id="inquiry" className={s.wrap}>
-        <p className={s.label}>Tell us about your project</p>
+      <section className={s.faq}>
+        <div className={s.block}>
+          <h2>Common questions.</h2>
+          {questions.map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section id="inquiry" className={s.block}>
+        <p className={s.label}>Contact N&M</p>
         <div className={s.contact}>
           <InquiryForm
+            heading="Tell us about your project."
             emailEnabled={Boolean(
               process.env.RESEND_API_KEY && process.env.INQUIRY_FROM_EMAIL,
             )}
           />
-          <div>
+          <aside>
             <Image
               src="/Image/Home/hero.webp"
               width={960}
               height={720}
               sizes="(max-width: 800px) 94vw, 480px"
-              alt="Garden and entrance of a modern tropical home"
+              alt="Design study of a garden entrance shaded by a balcony"
             />
             <h3>Prefer to talk?</h3>
             <a href={company.phoneHref}>{company.phone}</a> ·{" "}
             <a href={company.whatsapp}>WhatsApp ↗</a>
-            <br />
-            <Link href="/book-consultation">Request a consultation →</Link>
-          </div>
+            <p>
+              <a href={company.map}>{company.address}</a>
+            </p>
+          </aside>
         </div>
       </section>
     </main>

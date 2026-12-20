@@ -68,8 +68,8 @@ export default function Experience() {
                 <Link href="#vr-inquiry" className="button primary">
                   Notify me when ready
                 </Link>
-                <Link href="/services/3d-visualization" className="button outline">
-                  Explore 3D Visualization <Arrow size={14} />
+                <Link href="/projects" className="button outline">
+                  Explore projects <Arrow size={14} />
                 </Link>
               </div>
             </div>
@@ -143,8 +143,8 @@ export default function Experience() {
                 <details>
                   <summary>Can I get 3D visuals for my project today?</summary>
                   <p>
-                    Yes. Our 3D Visualization service is available now for
-                    photorealistic exterior and interior renders of your home.
+                    Browse the design illustrations on our Projects page. Ask us
+                    which drawings and views can be included in your brief.
                   </p>
                 </details>
               </div>

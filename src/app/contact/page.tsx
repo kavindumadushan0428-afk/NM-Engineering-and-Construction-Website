@@ -1,5 +1,6 @@
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
+import SocialLinks from "@/components/ui/SocialLinks";
 import InquiryForm from "@/components/InquiryForm";
 import ContactScrollytelling from "@/components/motion/ContactScrollytelling";
 import Arrow from "@/components/ui/Arrow";
@@ -51,14 +52,7 @@ export default function Contact() {
                     <Arrow diagonal size={14} />
                   </a>
                 </div>
-                <div>
-                  <span>Opening hours</span>
-                  <p>
-                    Monday–Saturday
-                    <br />
-                    8:00 AM–6:00 PM · Sri Lanka time
-                  </p>
-                </div>
+
                 <div>
                   <a
                     href={company.whatsapp}
@@ -67,11 +61,15 @@ export default function Contact() {
                     className="button outline whatsapp-btn"
                     aria-label="Chat on WhatsApp with N&M Engineering (+94 70 486 6966)"
                   >
-                    <FaWhatsapp className="whatsapp-btn-icon" aria-hidden="true" />
+                    <FaWhatsapp
+                      className="whatsapp-btn-icon"
+                      aria-hidden="true"
+                    />
                     <span>Chat on WhatsApp</span>
                   </a>
                 </div>
               </div>
+              <SocialLinks />
             </div>
             <InquiryForm
               emailEnabled={Boolean(

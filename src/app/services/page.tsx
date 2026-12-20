@@ -5,8 +5,8 @@ import Container from "@/components/ui/Container";
 import ServicesScrollytelling from "@/components/motion/ServicesScrollytelling";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
-  "Engineering & construction services",
-  "Design and build, house plans, 3D visualization, renovation, BOQ estimation and landscaping in Kegalle, Sri Lanka.",
+  "Engineering services in Rambukkana",
+  "Explore architectural design, structural drawings, quantity surveying, consultancy, landscaping and interiors in Kegalle, Sri Lanka.",
   "/services",
 );
 export default function Services() {
@@ -15,7 +15,7 @@ export default function Services() {
       <ServicesScrollytelling />
       <PageHero
         eyebrow="Our services"
-        title="From idea to everyday."
+        title="Engineering services."
         description="Thoughtful planning and practical engineering, connected through one personal approach to your project."
         image="/Image/Services/D&B.webp"
       />
@@ -32,9 +32,7 @@ export default function Services() {
               </h2>
             </div>
             <div className="body-copy">
-              <p>
-                On-site construction and renovation in Kegalle and nearby areas.
-              </p>
+              <p>On-site consultations in Kegalle and nearby areas.</p>
               <p className="mt-5">
                 Online planning, BOQ discussions and design consultations are
                 available island-wide. Tell us about your site and we’ll help
