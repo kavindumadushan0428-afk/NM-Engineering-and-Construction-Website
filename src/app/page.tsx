@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <main id="main-content" tabIndex={-1} className={s.home}>
       <section className={s.hero} data-architecture-hero="">
-        <div className="site-width">
+        <div className="site-width" data-hero-copy="">
           <p className={s.location}>
             <LuMapPin aria-hidden="true" /> Rambukkana, Sri Lanka
           </p>

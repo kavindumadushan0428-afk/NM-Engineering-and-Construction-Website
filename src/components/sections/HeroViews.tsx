@@ -2,6 +2,7 @@
 
 import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import HeroBlueprint from "./HeroBlueprint";
 import s from "@/app/home.module.css";
 
 const views = [
@@ -27,33 +28,56 @@ const portrait = getImageProps({
 }).props;
 
 export default function HeroViews() {
-  const [active, setActive] = useState(0);
+  const [{ active, previous }, setFrame] = useState<{
+    active: number;
+    previous: number | null;
+  }>({ active: 0, previous: null });
   const [firstReady, setFirstReady] = useState(false);
   const ready = useRef(new Set<number>());
+  const panorama = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const interval = window.setInterval(() => {
-      if (document.hidden || motion.matches) return;
+    const element = panorama.current;
+    let visible = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (element) element.dataset.visible = String(visible);
+    });
+    if (element) observer.observe(element);
 
-      setActive((current) => {
+    const interval = window.setInterval(() => {
+      if (document.hidden || !visible || motion.matches) return;
+
+      setFrame((current) => {
         for (let offset = 1; offset < views.length; offset++) {
-          const next = (current + offset) % views.length;
-          if (ready.current.has(next)) return next;
+          const next = (current.active + offset) % views.length;
+          if (ready.current.has(next)) {
+            return { active: next, previous: current.active };
+          }
         }
         return current;
       });
     }, 20_000);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(interval);
+    };
   }, []);
 
   return (
-    <div className={s.panorama} data-panorama="">
+    <div ref={panorama} className={s.panorama} data-panorama="">
       {views.map(
         (view, i) =>
           (i === 0 || firstReady) && (
-            <picture key={view.image}>
+            <picture
+              key={view.image}
+              data-view={i}
+              data-active={i === active}
+              data-previous={i === previous}
+              data-transition={i === active && previous !== null}
+            >
               {i === 0 && (
                 <source
                   media="(max-width: 640px)"
@@ -82,6 +106,7 @@ export default function HeroViews() {
             </picture>
           ),
       )}
+      <HeroBlueprint />
     </div>
   );
 }

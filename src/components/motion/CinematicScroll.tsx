@@ -114,22 +114,32 @@ export default function CinematicScroll() {
               "[data-architecture-hero]",
             );
             if (hero) {
-              const fine = desktop && matchMedia("(pointer: fine)").matches;
-              if (fine) {
-                gsap.fromTo(
-                  hero.querySelector("[data-panorama]"),
-                  { scale: 1.02 },
-                  {
-                    scale: 1.14,
-                    yPercent: 6,
-                    ease: "none",
-                    scrollTrigger: {
-                      trigger: hero,
-                      start: "top top",
-                      end: "bottom top",
-                      scrub: 0.55,
-                    },
-                  },
+              const panorama = hero.querySelector("[data-panorama]");
+              const copy = hero.querySelector("[data-hero-copy]");
+              const heroParallax = gsap.timeline({
+                defaults: { ease: "none" },
+                scrollTrigger: {
+                  trigger: hero,
+                  start: "top top",
+                  end: "bottom top",
+                  scrub: 0.6,
+                },
+              });
+              // Moving the outer frame keeps the slide mask and slow zoom independent.
+              if (panorama) {
+                heroParallax.fromTo(
+                  panorama,
+                  { scale: 1, yPercent: 0 },
+                  { scale: desktop ? 1.16 : 1.08, yPercent: desktop ? 7 : 3 },
+                  0,
+                );
+              }
+              if (copy) {
+                heroParallax.fromTo(
+                  copy,
+                  { y: 0 },
+                  { y: desktop ? -38 : -16 },
+                  0,
                 );
               }
               const size = new ResizeObserver(refresh);

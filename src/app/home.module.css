@@ -64,18 +64,67 @@
   z-index: -2;
   overflow: hidden;
 }
+.panorama picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.panorama picture[data-active="true"] {
+  z-index: 2;
+  visibility: visible;
+}
+.panorama picture[data-previous="true"] {
+  z-index: 1;
+  visibility: visible;
+}
 .panorama img {
   object-fit: cover;
   object-position: 56% center;
-  opacity: 0;
-  transition:
-    opacity 0.9s var(--ease),
-    scale 1.3s var(--ease);
-  scale: 1.055;
 }
-.panorama img[data-current="true"] {
-  opacity: 1;
-  scale: 1;
+.panorama picture[data-view="0"] img {
+  object-position: center;
+}
+.blueprint {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #e4ddd016 1px, transparent 1px) center / 44px 44px,
+    linear-gradient(#e4ddd016 1px, transparent 1px) center / 44px 44px,
+    #202b2aeb;
+}
+.blueprint svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.blueprint path {
+  vector-effect: non-scaling-stroke;
+}
+.blueprint .blueprintNarrow {
+  display: none;
+}
+.blueprintStructure {
+  stroke: #f2eddf;
+  stroke-width: 1.45;
+}
+.blueprintDetails {
+  stroke: #d9d8ce;
+  stroke-width: 0.85;
+  opacity: 0.86;
+}
+.blueprintGuides {
+  stroke: #d9ae86;
+  stroke-width: 0.85;
+  stroke-dasharray: 7 9;
+  opacity: 0.54;
 }
 .hero:after {
   content: "";
@@ -322,14 +371,61 @@
   margin-top: 10px;
   font-size: 14px;
 }
-@keyframes rise {
+@keyframes heroLine {
   from {
-    clip-path: inset(-10% -10% 80%);
-    transform: translateY(0.35em);
+    clip-path: inset(-12% -12% 100%);
+    transform: translateY(0.42em);
+    opacity: 0;
   }
   to {
-    clip-path: inset(-15%);
-    transform: none;
+    clip-path: inset(-16%);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.075);
+  }
+}
+@keyframes architecturalWipe {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 114% 100%);
+  }
+  to {
+    clip-path: polygon(-14% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes blueprintReveal {
+  0%,
+  35% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    clip-path: polygon(0 0, -14% 0, 0 100%, 0 100%);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes draftLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes guideReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.54;
   }
 }
 @keyframes settle {
@@ -339,16 +435,50 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .panorama picture:is([data-active="true"], [data-previous="true"]) img {
+    animation: kenBurns 21.5s linear both;
+    transform-origin: 60% 52%;
+  }
+  .panorama[data-visible="false"] img {
+    animation-play-state: paused;
+  }
+  .panorama picture[data-transition="true"] {
+    animation: architecturalWipe 1.45s var(--ease) both;
+  }
+  .blueprint {
+    display: block;
+    animation: blueprintReveal 2.1s cubic-bezier(0.65, 0, 0.22, 1) both;
+  }
+  .blueprint :is(.blueprintStructure, .blueprintDetails) path {
+    stroke-dasharray: 1;
+    animation: draftLine 0.85s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+  .blueprint .blueprintDetails path {
+    animation-delay: 0.14s;
+  }
+  .blueprintGuides {
+    animation: guideReveal 0.65s ease-out both;
+  }
   .hero h1 > * {
-    animation: rise 0.7s var(--ease) backwards;
+    animation: heroLine 0.95s var(--ease) 0.15s backwards;
   }
   .hero h1 em {
-    animation-delay: 0.1s;
+    animation-delay: 0.3s;
   }
-  .hero p,
-  .actions,
+  .hero .location {
+    animation: settle 0.75s var(--ease) backwards;
+  }
+  .hero p:last-of-type {
+    animation: settle 0.75s var(--ease) 0.38s backwards;
+  }
+  .actions {
+    animation: settle 0.85s var(--ease) 0.48s backwards;
+  }
   .faq details[open] p {
     animation: settle 0.7s var(--ease);
+  }
+  .actions:focus-within {
+    animation: none;
   }
 }
 @media (max-width: 800px) {
@@ -387,6 +517,12 @@
   }
   .panorama img {
     object-position: 59% center;
+  }
+  .blueprint .blueprintWide {
+    display: none;
+  }
+  .blueprint .blueprintNarrow {
+    display: block;
   }
   .hero:after {
     background: linear-gradient(
