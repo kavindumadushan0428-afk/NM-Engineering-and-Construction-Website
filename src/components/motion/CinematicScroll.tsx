@@ -30,7 +30,7 @@ export default function CinematicScroll() {
         if (disposed) return;
         gsap.registerPlugin(ScrollTrigger);
         const media = gsap.matchMedia();
-        const seen = new WeakSet<Element>();
+
         let refreshFrame = 0;
         const refresh = () => {
           cancelAnimationFrame(refreshFrame);
@@ -53,20 +53,17 @@ export default function CinematicScroll() {
             if (context.conditions?.reduced) return;
             const desktop = Boolean(context.conditions?.desktop);
             const reveals = new Map<HTMLElement, gsap.core.Tween>();
-            const candidates = main.querySelectorAll<HTMLElement>(
-              "[data-scroll-reveal], .section-top, .scope-list > div, .values-list > div",
-            );
+            const candidates =
+              CSS.supports("animation-timeline: view()") &&
+              CSS.supports("animation-range: entry 0% exit 100%")
+                ? []
+                : main.querySelectorAll<HTMLElement>(
+                    "[data-scroll-reveal], .section-top, .scope-list > div, .values-list > div",
+                  );
             candidates.forEach((element) => {
               // Animate an existing wrapper only once, never a nested copy.
               if (element.parentElement?.closest("[data-scroll-reveal]"))
                 return;
-              if (
-                seen.has(element) ||
-                element.getBoundingClientRect().top < innerHeight
-              ) {
-                seen.add(element);
-                return;
-              }
               const delay = Math.min(
                 Number(element.dataset.revealDelay) || 0,
                 0.28,
@@ -80,18 +77,11 @@ export default function CinematicScroll() {
                   duration: desktop ? 0.85 : 0.55,
                   delay,
                   ease: "power3.out",
-                  clearProps: "opacity,transform",
-                  onComplete: () => {
-                    seen.add(element);
-                  },
                   scrollTrigger: {
                     trigger: element,
-                    start: "top 96%",
-                    once: true,
-                    toggleActions: "play complete play complete",
-                    onLeave: (trigger) => {
-                      trigger.animation?.progress(1);
-                    },
+                    start: "top bottom",
+                    end: "bottom top",
+                    toggleActions: "play reverse play reverse",
                   },
                 },
               );
@@ -101,9 +91,8 @@ export default function CinematicScroll() {
               if (!(event.target instanceof Node)) return;
               for (const [element, tween] of reveals) {
                 if (element.contains(event.target)) {
-                  tween.progress(1);
+                  tween.progress(1).pause();
                   tween.scrollTrigger?.kill();
-                  seen.add(element);
                 }
               }
             };
@@ -114,8 +103,8 @@ export default function CinematicScroll() {
               "[data-architecture-hero]",
             );
             if (hero) {
-              const panorama = hero.querySelector("[data-panorama]");
-              const copy = hero.querySelector("[data-hero-copy]");
+              const panorama = hero.querySelectorAll("[data-panorama]");
+              const copy = hero.querySelectorAll("[data-hero-copy]");
               const heroParallax = gsap.timeline({
                 defaults: { ease: "none" },
                 scrollTrigger: {

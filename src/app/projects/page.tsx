@@ -20,7 +20,9 @@ export default function Projects() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Projects</span>
           </nav>
-          <h1>Our projects.</h1>
+          <h1>
+            Our <em>projects.</em>
+          </h1>
           <PortfolioCatalog />
         </Container>
       </section>

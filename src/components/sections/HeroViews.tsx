@@ -1,31 +1,24 @@
 "use client";
 
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import HeroBlueprint from "./HeroBlueprint";
 import s from "@/app/home.module.css";
 
 const views = [
   {
+    image: "/Image/Services/D&B.webp",
+    alt: "Engineers checking drawings on the upper floor of a house under construction",
+  },
+  {
+    image: "/Image/Services/Renovation.webp",
+    alt: "A house being renovated with scaffolding along the veranda",
+  },
+  {
     image: "/Image/Concepts/villa.webp",
-    alt: "Tropical home with deep eaves and timber screens overlooking a garden",
-  },
-  {
-    image: "/Image/Concepts/living.webp",
-    alt: "A timber-lined living room open to the garden",
-  },
-  {
-    image: "/Image/Projects/project-2.webp",
-    alt: "A garden path between a palm and the entrance terrace",
+    alt: "A finished tropical home with deep eaves and timber screens",
   },
 ];
-
-const portrait = getImageProps({
-  src: "/Image/Projects/project-3.webp",
-  alt: "",
-  fill: true,
-  sizes: "(max-width:640px) 120vh, 100vw",
-}).props;
 
 export default function HeroViews() {
   const [{ active, previous }, setFrame] = useState<{
@@ -33,36 +26,48 @@ export default function HeroViews() {
     previous: number | null;
   }>({ active: 0, previous: null });
   const [firstReady, setFirstReady] = useState(false);
+
   const ready = useRef(new Set<number>());
   const panorama = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const element = panorama.current;
-    let visible = true;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (element) element.dataset.visible = String(visible);
-    });
-    if (element) observer.observe(element);
-
-    const interval = window.setInterval(() => {
-      if (document.hidden || !visible || motion.matches) return;
-
+    if (!element) return;
+    function advance() {
+      const loaded = new Set(ready.current);
       setFrame((current) => {
         for (let offset = 1; offset < views.length; offset++) {
           const next = (current.active + offset) % views.length;
-          if (ready.current.has(next)) {
+          if (loaded.has(next)) {
             return { active: next, previous: current.active };
           }
         }
         return current;
       });
-    }, 20_000);
+    }
 
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    let visible = false;
+    const sync = () => {
+      const playing = visible && !document.hidden && !motion.matches;
+      element.dataset.visible = String(playing);
+      window.clearInterval(timer);
+      if (playing) timer = window.setInterval(advance, 20_000);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(element);
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    sync();
     return () => {
       observer.disconnect();
-      window.clearInterval(interval);
+      window.clearInterval(timer);
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
     };
   }, []);
 
@@ -78,20 +83,13 @@ export default function HeroViews() {
               data-previous={i === previous}
               data-transition={i === active && previous !== null}
             >
-              {i === 0 && (
-                <source
-                  media="(max-width: 640px)"
-                  sizes={portrait.sizes}
-                  srcSet={portrait.srcSet}
-                />
-              )}
               <Image
                 src={view.image}
                 alt={view.alt}
                 aria-hidden={i !== active}
                 data-current={i === active}
                 fill
-                sizes="(max-aspect-ratio: 1/1) 160vh, 100vw"
+                sizes="(max-aspect-ratio: 16/9) 180vh, 100vw"
                 fetchPriority={i === 0 ? "high" : "low"}
                 loading={i === 0 ? "eager" : "lazy"}
                 onLoad={() => {

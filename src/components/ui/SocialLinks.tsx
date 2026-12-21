@@ -22,11 +22,7 @@ export default function SocialLinks() {
           >
             <Icon aria-hidden="true" />
           </a>
-        ) : (
-          <span key={name} role="img" aria-label={name + " link unavailable"} title={name + " link unavailable"}>
-            <Icon aria-hidden="true" />
-          </span>
-        ),
+        ) : null,
       )}
     </div>
   );

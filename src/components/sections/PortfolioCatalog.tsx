@@ -29,19 +29,74 @@ export default function PortfolioCatalog({
 }: {
   preview?: boolean;
 }) {
-  const [status, setStatus] = useState<ProjectStatus>(
-    () =>
-      projectStatuses.find((name) => projects.some((p) => p.status === name)) ??
-      "Completed",
+  const [status, setStatus] = useState<ProjectStatus | "All">(() =>
+    preview
+      ? "All"
+      : (projectStatuses.find((name) =>
+          projects.some((p) => p.status === name),
+        ) ?? "Completed"),
   );
-  const matching = projects.filter((p) => p.status === status);
+  const filters = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const bar = filters.current!;
+    const selected = bar.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!selected) return;
+    const align = () => {
+      bar.style.setProperty("--pill-x", selected.offsetLeft + "px");
+      bar.style.setProperty("--pill-width", selected.offsetWidth + "px");
+      bar.dataset.aligned = "true";
+    };
+    align();
+    const resize = new ResizeObserver(align);
+    resize.observe(bar);
+    resize.observe(selected);
+    return () => resize.disconnect();
+  }, [status]);
+  const switching = useRef<Animation | null>(null);
+  function changeStatus(next: ProjectStatus | "All") {
+    switching.current?.cancel();
+    if (next === status) return;
+    const gallery = filters.current?.parentElement?.querySelector(
+      "[data-project-list]",
+    );
+    if (!gallery || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStatus(next);
+      return;
+    }
+    const fade = gallery.animate(
+      [
+        { opacity: 1, translate: "0 0" },
+        { opacity: 0, translate: "0 -8px" },
+      ],
+      { duration: 150, easing: "ease-in", fill: "forwards" },
+    );
+    switching.current = fade;
+    fade.onfinish = () => {
+      if (switching.current !== fade) return;
+      switching.current = null;
+      setStatus(next);
+    };
+  }
+  const matching =
+    status === "All" ? projects : projects.filter((p) => p.status === status);
   return (
     <>
       <div
-        className={s.statuses}
+        className={s.pills}
+        ref={filters}
+        data-scroll-reveal=""
         role="group"
         aria-label="Filter projects by status"
       >
+        {preview && (
+          <button
+            type="button"
+            aria-pressed={status === "All"}
+            onClick={() => changeStatus("All")}
+          >
+            All
+          </button>
+        )}
         {projectStatuses.map((name) => {
           const Icon = name === "Completed" ? LuCircleCheck : LuHardHat;
           return (
@@ -49,17 +104,17 @@ export default function PortfolioCatalog({
               key={name}
               type="button"
               aria-pressed={status === name}
-              onClick={() => setStatus(name)}
+              onClick={() => changeStatus(name)}
             >
               <Icon aria-hidden="true" />
-              {name} Projects
+              {name}
             </button>
           );
         })}
       </div>
       {matching.some((project) => project.sample) && (
         <p className={s.notice}>
-          Sample images shown until project photos are available.
+          Sample designs shown while project photos are being prepared.
         </p>
       )}
       <div role="status" className={matching.length ? "sr-only" : s.notice}>
@@ -70,11 +125,7 @@ export default function PortfolioCatalog({
             : "Site photos and progress updates are coming soon."}
       </div>
       {matching.length > 0 && (
-        <Gallery
-          key={status}
-          list={preview ? matching.slice(0, 3) : matching}
-          preview={preview}
-        />
+        <Gallery key={status} list={matching} preview={preview} />
       )}
       {((!preview && projects.some((project) => !project.sample)) ||
         projects.length === 0) && <Illustrations preview={preview} />}
@@ -143,7 +194,7 @@ function Gallery({ list, preview }: { list: GalleryItem[]; preview: boolean }) {
     const imageArea = slide.current;
     const source = tile.current;
     if (!source || !imageArea || modal.open || index === null) return;
-    const box = source.getBoundingClientRect();
+    const box = (source.querySelector("img") ?? source).getBoundingClientRect();
     modal.style.setProperty(
       "--origin",
       `inset(${box.top}px ${innerWidth - box.right}px ${innerHeight - box.bottom}px ${box.left}px round 8px)`,
@@ -169,6 +220,41 @@ function Gallery({ list, preview }: { list: GalleryItem[]; preview: boolean }) {
       { duration: 560, easing: "cubic-bezier(.22,1,.36,1)" },
     );
   }, [index]);
+  const closing = useRef<Animation | null>(null);
+  function dismiss() {
+    const viewer = dialog.current;
+    if (!viewer?.open || closing.current) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      viewer.close();
+      return;
+    }
+    viewer.dataset.exiting = "";
+    const source = tile.current?.querySelector("img")?.getBoundingClientRect();
+    const visible =
+      source &&
+      source.top < innerHeight &&
+      source.bottom > 0 &&
+      source.right > 0 &&
+      source.left < innerWidth;
+    const exit = viewer.animate(
+      [
+        { opacity: 1, clipPath: "inset(0px round 0px)" },
+        {
+          opacity: 0,
+          clipPath: visible
+            ? `inset(${source.top}px ${innerWidth - source.right}px ${innerHeight - source.bottom}px ${source.left}px round 16px)`
+            : "inset(5% round 16px)",
+        },
+      ],
+      { duration: 290, easing: "cubic-bezier(.5,0,.25,1)" },
+    );
+    closing.current = exit;
+    exit.onfinish = () => {
+      delete viewer.dataset.exiting;
+      closing.current = null;
+      viewer.close();
+    };
+  }
   function move(direction: number) {
     select((i) =>
       i === null ? null : (i + direction + list.length) % list.length,
@@ -176,158 +262,174 @@ function Gallery({ list, preview }: { list: GalleryItem[]; preview: boolean }) {
   }
   return (
     <>
-      <div
-        className={s.carousel}
-        role="region"
-        aria-label="Rotating project gallery"
-        onKeyDown={(event) => {
-          if (
-            list.length < 2 ||
-            !["ArrowLeft", "ArrowRight"].includes(event.key)
-          )
-            return;
-          event.preventDefault();
-          rotate(event.key === "ArrowRight" ? 1 : -1);
-          if ((event.target as HTMLElement).matches("[data-gallery-tile]")) {
-            const region = event.currentTarget;
-            requestAnimationFrame(() =>
-              region
-                .querySelector<HTMLButtonElement>(
-                  '[data-gallery-tile][aria-current="true"]',
-                )
-                ?.focus({ preventScroll: true }),
-            );
-          }
-        }}
-      >
-        {list.length > 1 && (
-          <div className={s.hint} aria-hidden="true">
-            <LuMoveHorizontal />
-            <span>Drag to rotate</span>
-            <span>Swipe to rotate</span>
-          </div>
-        )}
-        <div
-          ref={track}
-          className={s.carouselTrack}
-          onPointerDown={(e) => {
-            if (!e.isPrimary || e.button !== 0 || list.length < 2) return;
-            swiped.current = false;
-            drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      {preview ? (
+        <ProjectStrip
+          list={list}
+          onOpen={(i, button) => {
+            tile.current = button;
+            select(i);
           }}
-          onPointerMove={(e) => {
-            const origin = drag.current;
-            if (!origin || origin.id !== e.pointerId) return;
-            const dx = e.clientX - origin.x;
+        />
+      ) : (
+        <div
+          className={s.carousel}
+          data-project-list=""
+          data-scroll-reveal=""
+          role="region"
+          aria-label="Rotating project gallery"
+          onKeyDown={(event) => {
             if (
-              Math.abs(dx) < 9 ||
-              Math.abs(dx) < Math.abs(e.clientY - origin.y)
+              list.length < 2 ||
+              !["ArrowLeft", "ArrowRight"].includes(event.key)
             )
               return;
-            if (!swiped.current) {
-              e.currentTarget.setPointerCapture(e.pointerId);
-              swiped.current = true;
+            event.preventDefault();
+            rotate(event.key === "ArrowRight" ? 1 : -1);
+            if ((event.target as HTMLElement).matches("[data-gallery-tile]")) {
+              const region = event.currentTarget;
+              requestAnimationFrame(() =>
+                region
+                  .querySelector<HTMLButtonElement>(
+                    '[data-gallery-tile][aria-current="true"]',
+                  )
+                  ?.focus({ preventScroll: true }),
+              );
             }
-            e.currentTarget.style.setProperty(
-              "--drag",
-              Math.max(-60, Math.min(60, dx * 0.45)) + "px",
-            );
-          }}
-          onPointerUp={(e) => {
-            const origin = drag.current;
-            if (!origin || origin.id !== e.pointerId) return;
-            const dx = e.clientX - origin.x;
-            if (Math.abs(dx) > Math.max(38, Math.abs(origin.y - e.clientY))) {
-              swiped.current = true;
-              rotate(dx < 0 ? 1 : -1);
-            }
-            drag.current = null;
-            e.currentTarget.style.removeProperty("--drag");
-          }}
-          onPointerCancel={(e) => {
-            drag.current = null;
-            e.currentTarget.style.removeProperty("--drag");
-          }}
-          onPointerLeave={() => {
-            drag.current = null;
           }}
         >
-          {list.map((p, i) => {
-            const half = Math.floor(list.length / 2);
-            const offset =
-              ((i - active + half + list.length) % list.length) - half;
-            return (
-              <article
-                key={p.id}
-                id={("status" in p ? "project-" : "illustration-") + p.id}
-                className={s.carouselCard}
-                style={{
-                  transform: `translateX(${offset * 107}%) translateZ(${-Math.abs(offset) * 100}px) rotateY(${-offset * 23}deg)`,
-                  zIndex: 10 - Math.abs(offset),
-                  visibility: Math.abs(offset) > 1 ? "hidden" : "visible",
-                }}
-              >
-                <button
-                  type="button"
-                  className={s.tile}
-                  data-gallery-tile=""
-                  aria-current={i === active ? "true" : undefined}
-                  aria-label={"Enlarge " + p.title}
-                  onClick={(event) => {
-                    if (swiped.current && event.detail !== 0) return;
-                    setActive(i);
-                    tile.current = event.currentTarget;
-                    select(i);
+          {list.length > 1 && (
+            <div className={s.hint} aria-hidden="true">
+              <LuMoveHorizontal />
+              <span>Drag to rotate</span>
+              <span>Swipe to rotate</span>
+            </div>
+          )}
+          <div
+            ref={track}
+            className={s.carouselTrack}
+            onPointerDown={(e) => {
+              if (!e.isPrimary || e.button !== 0 || list.length < 2) return;
+              swiped.current = false;
+              drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+            }}
+            onPointerMove={(e) => {
+              const origin = drag.current;
+              if (!origin || origin.id !== e.pointerId) return;
+              const dx = e.clientX - origin.x;
+              if (
+                Math.abs(dx) < 9 ||
+                Math.abs(dx) < Math.abs(e.clientY - origin.y)
+              )
+                return;
+              if (!swiped.current) {
+                e.currentTarget.setPointerCapture(e.pointerId);
+                swiped.current = true;
+              }
+              e.currentTarget.style.setProperty(
+                "--drag",
+                Math.max(-60, Math.min(60, dx * 0.45)) + "px",
+              );
+            }}
+            onPointerUp={(e) => {
+              const origin = drag.current;
+              if (!origin || origin.id !== e.pointerId) return;
+              const dx = e.clientX - origin.x;
+              if (Math.abs(dx) > Math.max(38, Math.abs(origin.y - e.clientY))) {
+                swiped.current = true;
+                rotate(dx < 0 ? 1 : -1);
+              }
+              drag.current = null;
+              e.currentTarget.style.removeProperty("--drag");
+            }}
+            onPointerCancel={(e) => {
+              drag.current = null;
+              e.currentTarget.style.removeProperty("--drag");
+            }}
+            onPointerLeave={() => {
+              drag.current = null;
+            }}
+          >
+            {list.map((p, i) => {
+              const half = Math.floor(list.length / 2);
+              const offset =
+                ((i - active + half + list.length) % list.length) - half;
+              return (
+                <article
+                  key={p.id}
+                  id={("status" in p ? "project-" : "illustration-") + p.id}
+                  className={s.carouselCard}
+                  style={{
+                    transform: `translateX(${offset * 107}%) translateZ(${-Math.abs(offset) * 100}px) rotateY(${-offset * 23}deg)`,
+                    zIndex: 10 - Math.abs(offset),
+                    visibility: Math.abs(offset) > 1 ? "hidden" : "visible",
                   }}
                 >
-                  <Image
-                    src={p.image}
-                    fill
-                    draggable={false}
-                    sizes="(max-width: 640px) 72vw, (max-width: 1280px) 40vw, 460px"
-                    alt={p.alt}
-                  />
-                  <span>
-                    <LuExpand aria-hidden="true" />
-                  </span>
-                </button>
-              </article>
-            );
-          })}
-        </div>
-        <div className={s.carouselCaption} aria-live="polite">
-          <h3 key={list[active].id}>{list[active].title}</h3>
-          {!preview && <p>{list[active].description}</p>}
-        </div>
-        {list.length > 1 && (
-          <div className={s.carouselControls}>
-            <button
-              type="button"
-              aria-label="Previous project"
-              onClick={() => rotate(-1)}
-            >
-              <LuChevronLeft />
-            </button>
-            <span>
-              {String(active + 1).padStart(2, "0")} /{" "}
-              {String(list.length).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              aria-label="Next project"
-              onClick={() => rotate(1)}
-            >
-              <LuChevronRight />
-            </button>
+                  <button
+                    type="button"
+                    className={s.tile}
+                    data-gallery-tile=""
+                    aria-current={i === active ? "true" : undefined}
+                    aria-label={"Enlarge " + p.title}
+                    onClick={(event) => {
+                      if (swiped.current && event.detail !== 0) return;
+                      setActive(i);
+                      tile.current = event.currentTarget;
+                      select(i);
+                    }}
+                  >
+                    <Image
+                      src={p.image}
+                      fill
+                      draggable={false}
+                      sizes="(max-width: 640px) 150vw, (max-width: 1280px) 72vw, 900px"
+                      alt={p.alt}
+                    />
+                    <span>
+                      <LuExpand aria-hidden="true" />
+                    </span>
+                  </button>
+                </article>
+              );
+            })}
           </div>
-        )}
-      </div>
+          <div className={s.carouselCaption} aria-live="polite">
+            <h3 key={list[active].id}>{list[active].title}</h3>
+            {!preview && <p>{list[active].description}</p>}
+          </div>
+          {list.length > 1 && (
+            <div className={s.carouselControls}>
+              <button
+                type="button"
+                aria-label="Previous project"
+                onClick={() => rotate(-1)}
+              >
+                <LuChevronLeft />
+              </button>
+              <span>
+                {String(active + 1).padStart(2, "0")} /{" "}
+                {String(list.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                aria-label="Next project"
+                onClick={() => rotate(1)}
+              >
+                <LuChevronRight />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       <dialog
         className={s.dialog}
         aria-label="Image viewer"
         ref={dialog}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismiss();
+        }}
         onClose={() => {
-          if (index !== null) {
+          if (!preview && index !== null) {
             setActive(index);
             track.current
               ?.querySelectorAll<HTMLButtonElement>("[data-gallery-tile]")
@@ -336,7 +438,7 @@ function Gallery({ list, preview }: { list: GalleryItem[]; preview: boolean }) {
           select(null);
         }}
         onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close();
+          if (e.target === dialog.current) dismiss();
         }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") move(1);
@@ -357,7 +459,7 @@ function Gallery({ list, preview }: { list: GalleryItem[]; preview: boolean }) {
               <button
                 type="button"
                 aria-label="Close gallery"
-                onClick={() => dialog.current?.close()}
+                onClick={dismiss}
               >
                 <LuX />
               </button>
@@ -428,5 +530,118 @@ function Gallery({ list, preview }: { list: GalleryItem[]; preview: boolean }) {
         )}
       </dialog>
     </>
+  );
+}
+
+function ProjectStrip({
+  list,
+  onOpen,
+}: {
+  list: GalleryItem[];
+  onOpen: (index: number, button: HTMLButtonElement) => void;
+}) {
+  const rail = useRef<HTMLDivElement>(null);
+  const [limits, setLimits] = useState({ start: true, end: false });
+  useLayoutEffect(() => {
+    const el = rail.current!;
+    function update() {
+      const start = el.scrollLeft < 2,
+        end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+      setLimits((old) =>
+        old.start === start && old.end === end ? old : { start, end },
+      );
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    el.addEventListener("scroll", update);
+    update();
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", update);
+    };
+  }, []);
+  function step(delta: number) {
+    const el = rail.current!;
+    if (el.children.length < 2) return;
+    const distance =
+      el.children[1]?.getBoundingClientRect().left -
+      el.children[0].getBoundingClientRect().left;
+    el.scrollBy({
+      left: delta * distance,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+  return (
+    <div
+      className={s.strip}
+      data-project-list=""
+      data-scroll-reveal=""
+      role="region"
+      aria-label="Project gallery"
+    >
+      <button
+        className={s.prev}
+        aria-label="Previous project"
+        disabled={limits.start}
+        onClick={() => step(-1)}
+      >
+        <LuChevronLeft />
+      </button>
+      <div
+        ref={rail}
+        className={s.rail}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const target = e.target as HTMLElement;
+          const sibling =
+            e.key === "ArrowRight"
+              ? target.nextElementSibling
+              : target.previousElementSibling;
+          if (sibling instanceof HTMLButtonElement) sibling.focus();
+        }}
+      >
+        {list.map((item, i) => (
+          <button
+            key={item.id}
+            className={s.portrait}
+            aria-label={"Enlarge " + item.title}
+            onClick={(e) => onOpen(i, e.currentTarget)}
+          >
+            <span className={s.frame}>
+              <Image
+                fill
+                src={item.image}
+                alt={item.alt}
+                sizes="(max-width:600px) 150vw, (max-width:960px) 80vw, 760px"
+                draggable={false}
+              />
+              <span>
+                <LuExpand aria-hidden="true" />
+              </span>
+            </span>
+            <strong>{item.title}</strong>
+            <small>
+              {"sample" in item && item.sample
+                ? "Design study"
+                : "status" in item
+                  ? item.status
+                  : "Illustration"}{" "}
+              · {item.service.replaceAll("-", " ")}
+            </small>
+          </button>
+        ))}
+      </div>
+      <button
+        className={s.next}
+        aria-label="Next project"
+        disabled={limits.end}
+        onClick={() => step(1)}
+      >
+        <LuChevronRight />
+      </button>
+    </div>
   );
 }

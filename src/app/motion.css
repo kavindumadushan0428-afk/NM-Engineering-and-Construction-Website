@@ -1,0 +1,209 @@
+/* Keep the layout and all interactions usable without motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-fast: 180ms;
+    --motion-medium: 360ms;
+  }
+  @supports (animation-timeline: view()) and
+    (animation-range: entry 0% exit 100%) {
+    @keyframes pass-through {
+      entry 0% {
+        opacity: 0;
+        translate: 0 18px;
+      }
+      entry 28%,
+      exit 74% {
+        opacity: 1;
+        translate: 0 0;
+      }
+      exit 100% {
+        opacity: 0;
+        translate: 0 -14px;
+      }
+    }
+    main
+      :is(
+        [data-scroll-reveal],
+        .section-top,
+        .scope-list > div,
+        .values-list > div,
+        .form-grid > .field,
+        .form-options,
+        .consent,
+        .form-panel h2,
+        .form-note
+      ):not([data-scroll-reveal] *):not(:focus-within) {
+      animation: pass-through linear both;
+      animation-timeline: view();
+    }
+    @keyframes trace-page {
+      from {
+        scale: 0 1;
+      }
+      to {
+        scale: 1 1;
+      }
+    }
+    .site-header::after {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--brand);
+      pointer-events: none;
+      transform-origin: left;
+      animation: trace-page linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  .site-header .nav-shell,
+  .service-menu[data-open="true"] a,
+  .form-message,
+  .draft-actions > *,
+  .portfolio-page h1,
+  .breadcrumbs,
+  .mobile-menu[open]:not([data-closing]) .mobile-nav-link {
+    animation: arrive 0.46s var(--ease) backwards;
+  }
+  :is(.mobile-menu-nav, .service-menu, .draft-actions) > :nth-child(2) {
+    animation-delay: 35ms;
+  }
+  :is(.mobile-menu-nav, .service-menu, .draft-actions) > :nth-child(3) {
+    animation-delay: 70ms;
+  }
+  :is(.mobile-menu-nav, .service-menu) > :nth-child(4) {
+    animation-delay: 105ms;
+  }
+  :is(.mobile-menu-nav, .service-menu) > :nth-child(5) {
+    animation-delay: 140ms;
+  }
+  :is(.mobile-menu-nav, .service-menu) > :nth-child(n + 6) {
+    animation-delay: 175ms;
+  }
+  :is(
+    .button,
+    .site-header button,
+    .nav-link,
+    .site-footer a,
+    .chat-panel button,
+    .consultation-picker button,
+    main a,
+    main button:not([data-gallery-tile])
+  ) {
+    transition:
+      color 0.22s,
+      background-color 0.25s,
+      border-color 0.25s,
+      box-shadow 0.3s,
+      scale 0.24s var(--ease),
+      translate 0.32s var(--ease);
+  }
+  :is(
+      .button,
+      main button:not([data-gallery-tile]),
+      .site-header button,
+      main a
+    ):active:not(:disabled) {
+    scale: 0.975;
+  }
+  :is(
+      .button,
+      .text-link,
+      .site-footer a,
+      .consultation-picker button,
+      .chat-panel button,
+      main a
+    )
+    svg {
+    transition:
+      transform 0.32s var(--ease),
+      color 0.22s;
+  }
+  @media (hover: hover) {
+    .button:hover {
+      translate: 0 -2px;
+    }
+    :is(.button, .text-link, main a):hover svg:last-child {
+      transform: translateX(3px);
+    }
+    :is(.consultation-picker, .chat-panel) button:hover svg {
+      transform: rotate(90deg);
+    }
+    .footer-top a:not(.footer-logo):hover {
+      translate: 3px 0;
+    }
+  }
+  .field label,
+  summary {
+    transition: color 0.25s;
+  }
+  .field:focus-within label {
+    color: var(--deep-red);
+  }
+  .field :is(input, textarea, select) {
+    transition:
+      box-shadow 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+  .field :is(input, textarea, select):focus {
+    box-shadow: 0 0 0 4px #bd272b12;
+    border-color: var(--brand);
+  }
+  summary:after {
+    transition:
+      rotate 0.32s var(--ease),
+      transform 0.32s var(--ease);
+  }
+  @supports (interpolate-size: allow-keywords) and
+    selector(details::details-content) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      overflow: clip;
+      block-size: 0;
+      opacity: 0;
+      transition:
+        block-size 0.38s var(--ease),
+        opacity 0.24s,
+        content-visibility 0.38s allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+  @supports (transition-behavior: allow-discrete) {
+    .consultation-picker,
+    .chat-panel {
+      transition:
+        opacity 0.21s,
+        scale 0.24s var(--ease),
+        display 0.24s allow-discrete,
+        overlay 0.24s allow-discrete;
+    }
+    .consultation-picker:not([open]),
+    .chat-panel:not(:popover-open) {
+      opacity: 0;
+      scale: 0.96;
+      pointer-events: none;
+    }
+    .consultation-picker::backdrop {
+      transition:
+        opacity 0.24s,
+        display 0.24s allow-discrete,
+        overlay 0.24s allow-discrete;
+    }
+    .consultation-picker:not([open])::backdrop {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}

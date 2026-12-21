@@ -1,0 +1,235 @@
+.deck {
+  display: flex;
+  gap: 10px;
+}
+.deck article {
+  position: relative;
+  background: #eae6dd;
+  overflow: clip;
+  flex: 0 0 70px;
+  border-radius: 16px;
+  transition:
+    flex-grow 0.65s var(--ease),
+    background 0.4s;
+}
+.deck article[data-open="true"] {
+  flex-grow: 1;
+  background: white;
+  box-shadow: 0 14px 46px #361d0914;
+}
+.deck h3 button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  padding: 26px 0;
+  cursor: pointer;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.deck button span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.deck button svg:first-child {
+  color: var(--brand);
+}
+.deck button:focus-visible {
+  outline-offset: -4px;
+}
+.content:not([hidden]) {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  height: 360px;
+  padding: 14px;
+  align-items: center;
+}
+.photo {
+  position: relative;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.photo img {
+  object-fit: cover;
+}
+.copy {
+  padding: 0 clamp(20px, 2.2vw, 34px);
+  font-size: 15px;
+}
+.copy small {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--brand);
+}
+.copy strong {
+  display: block;
+  font-size: clamp(24px, 2vw, 31px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 14px 0;
+}
+.copy a {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--brand);
+  color: white;
+  border-radius: 40px;
+  padding: 13px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 25px;
+}
+.copy a:hover {
+  background: var(--carbon);
+}
+@media (min-width: 961px) {
+  .deck article[data-open="true"] h3 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+  .deck article[data-open="true"]:focus-within {
+    outline: 2px solid var(--brand);
+  }
+  .content:not([hidden]) {
+    width: calc(var(--site-width) - 400px);
+  }
+  .deck {
+    container-type: inline-size;
+  }
+  @supports (width: 1cqw) {
+    .content:not([hidden]) {
+      width: calc(100cqw - 400px);
+    }
+  }
+}
+@media (max-width: 960px) {
+  .deck {
+    flex-direction: column;
+  }
+  .deck article {
+    flex: auto;
+  }
+  .deck h3 button {
+    position: relative;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 20px 15px;
+    font-size: clamp(14px, 3.9vw, 17px);
+  }
+  .deck button span {
+    writing-mode: horizontal-tb;
+    rotate: none;
+  }
+  .deck button svg:last-child {
+    margin-left: auto;
+    width: 18px;
+  }
+  .deck article[data-open="true"] button svg:last-child {
+    rotate: 45deg;
+  }
+  .content:not([hidden]) {
+    height: auto;
+    padding-top: 0;
+  }
+  .photo {
+    min-height: 200px;
+  }
+  .copy strong,
+  .copy small {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .content:not([hidden]) {
+    display: block;
+  }
+  .photo {
+    height: 43vw;
+    min-height: 150px;
+  }
+  .copy {
+    padding: 16px 4px 4px;
+  }
+  .copy a {
+    margin-top: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: show 0.52s var(--ease) 0.15s backwards;
+  }
+  .photo img {
+    animation: zoom 0.95s var(--ease);
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes zoom {
+  from {
+    transform: scale(1.1);
+  }
+}
+.deck article {
+  scroll-margin-top: 92px;
+}
+@media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .deck article[data-open="true"] .content {
+    animation: unfold 0.45s var(--ease);
+  }
+  @keyframes unfold {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck h3 svg {
+    transition:
+      transform 0.36s var(--ease),
+      color 0.28s;
+  }
+  .deck article[data-open="true"] button svg:last-child {
+    transform: rotate(45deg);
+    rotate: none;
+  }
+  .deck article[data-open="false"]:hover button svg:first-child {
+    transform: scale(1.13);
+  }
+  .deck article[data-open="false"] button {
+    animation: show 0.32s var(--ease) backwards;
+  }
+  .copy a:hover svg {
+    transform: translate(3px, -3px);
+  }
+  @media (min-width: 961px) {
+    .deck article[data-open="false"] .content {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+    @supports (transition-behavior: allow-discrete) {
+      .deck article .content {
+        transition:
+          opacity 0.16s,
+          display 0.16s allow-discrete;
+      }
+    }
+  }
+}

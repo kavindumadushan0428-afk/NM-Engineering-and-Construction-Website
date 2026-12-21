@@ -2,16 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   LuArrowUpRight,
-  LuPhone,
+  LuDraftingCompass,
   LuArrowRight,
-  LuMapPin,
+  LuPhone,
+  LuHardHat,
+  LuLayers,
+  LuCalculator,
+  LuMessageSquareText,
+  LuClipboardList,
+  LuFileCheck2,
 } from "react-icons/lu";
 import InquiryForm from "@/components/InquiryForm";
-import BuildStory from "@/components/three/BuildStory";
+import Elevation from "@/components/sections/Elevation";
 import HeroViews from "@/components/sections/HeroViews";
-import ServicesPreview from "@/components/sections/ServicesPreview";
+import ServiceDeck from "@/components/sections/ServiceDeck";
 import PortfolioCatalog from "@/components/sections/PortfolioCatalog";
-import StartProject from "@/components/ui/StartProject";
 import { company, pageMetadata, description } from "@/lib/site";
 import { values, processSteps } from "@/lib/data";
 import s from "./home.module.css";
@@ -22,6 +27,21 @@ export const metadata = pageMetadata(
   description,
   "/",
 );
+const scope = [
+  { slug: "structural-drawings", label: "Structural drawings", icon: LuLayers },
+  { slug: "quantity-surveying", label: "Cost estimates", icon: LuCalculator },
+  {
+    slug: "engineering-consultancy",
+    label: "Site consultations",
+    icon: LuHardHat,
+  },
+];
+const processIcons = [
+  LuMessageSquareText,
+  LuClipboardList,
+  LuDraftingCompass,
+  LuFileCheck2,
+];
 const questions = [
   [
     "Where do you work?",
@@ -44,92 +64,130 @@ export default function Home() {
   return (
     <main id="main-content" tabIndex={-1} className={s.home}>
       <section className={s.hero} data-architecture-hero="">
-        <div className="site-width" data-hero-copy="">
-          <p className={s.location}>
-            <LuMapPin aria-hidden="true" /> Rambukkana, Sri Lanka
-          </p>
-          <h1>
-            <span>Architectural design</span> <em>and engineering.</em>
-          </h1>
-          <p>Plans, structural drawings and cost estimates for your project.</p>
-          <div className={s.actions}>
-            <a className="button primary" href="#projects">
-              View projects <LuArrowUpRight aria-hidden="true" />
-            </a>
-            <a className={s.call} href={company.phoneHref}>
-              <LuPhone aria-hidden="true" /> {company.phone}
-            </a>
+        <div className={s.panel}>
+          <HeroViews />
+          <div data-hero-copy="">
+            <div className={s.location}>N&M Engineering Services</div>
+            <h1>
+              <span>Architectural</span> <em>Design</em>
+            </h1>
+            <p>
+              Construction drawings, site consultations and cost estimates for
+              your build in Sri Lanka.
+            </p>
+            <div className={s.heroActions}>
+              <a href="#inquiry">
+                Discuss your build <LuArrowUpRight aria-hidden="true" />
+              </a>
+              <a href="#projects">
+                View projects <LuArrowRight aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
-        <HeroViews />
       </section>
-      <ServicesPreview home />
-      <BuildStory />
-      <section className={s.block} id="capabilities">
-        <div className={s.split}>
-          <div>
-            <p className={s.label}>How we work</p>
-            <h2>From brief to final plans.</h2>
-            <p>
-              We coordinate the layout, structural details and quantities so you
-              can see how a design change affects your budget.
-            </p>
-            <StartProject />
+      <nav className={s.scope} aria-label="Construction services">
+        <div className="site-width">
+          {scope.map(({ slug, label, icon: Icon }) => (
+            <Link key={slug} href={"/services/" + slug} data-scroll-reveal="">
+              <Icon aria-hidden="true" strokeWidth={1.6} />
+              <span>{label}</span>
+              <LuArrowUpRight aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </nav>
+      <section className={s.block} id="services">
+        <div className={s.intro} data-scroll-reveal="">
+          <h2>
+            Our <em>services.</em>
+          </h2>
+          <p>
+            From a single floor plan to a complete set of construction drawings.
+          </p>
+        </div>
+        <ServiceDeck />
+      </section>
+      <section
+        id="process"
+        aria-labelledby="process-heading"
+        className={s.process}
+      >
+        <div className={s.block}>
+          <div data-scroll-reveal="">
+            <h2 id="process-heading">
+              Our <em>process.</em>
+            </h2>
+            <p>From your site brief to drawings your builder can use.</p>
           </div>
-          <ol>
-            {processSteps.map((step) => (
-              <li key={step.number}>
-                <strong>{step.number}</strong>
-                <div>
+          <Elevation />
+          <ol className={s.steps}>
+            {processSteps.map((step, index) => {
+              const Icon = processIcons[index];
+              return (
+                <li
+                  key={step.number}
+                  data-scroll-reveal=""
+                  data-reveal-delay={index * 0.075}
+                >
+                  <div className={s.symbol} aria-hidden="true">
+                    <Icon size={32} strokeWidth={1.65} />
+                    <span>{step.number}</span>
+                  </div>
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
       <section className={s.projects} id="projects">
         <div className={s.block}>
-          <div className={s.row}>
-            <div>
-              <p className={s.label}>Project gallery</p>
-              <h2>Our projects.</h2>
-            </div>
-            <Link href="/projects">
-              View all projects <LuArrowRight aria-hidden="true" />
-            </Link>
+          <div data-scroll-reveal="">
+            <h2>
+              Our <em>projects.</em>
+            </h2>
+            <p>
+              Explore design studies for new homes, extensions and outdoor
+              spaces.
+            </p>
           </div>
           <PortfolioCatalog preview />
+          <Link data-scroll-reveal="" href="/projects">
+            View all projects <LuArrowRight aria-hidden="true" />
+          </Link>
         </div>
       </section>
-      <section className={s.block} id="about">
-        <div className={s.why}>
-          <Image
-            src="/Image/Services/Plan.webp"
-            alt="A floor plan under review beside an open sketchbook"
-            width={900}
-            height={650}
-            sizes="(max-width:800px) 92vw, 490px"
-          />
-          <div>
-            <p className={s.label}>Why N&M</p>
-            <h2>Based in Rambukkana.</h2>
-            {values.map((v) => (
-              <div key={v.title}>
-                <h3>{v.title}</h3>
-                <p>{v.description}</p>
-              </div>
-            ))}
-            <Link href="/about">
-              About N&M <LuArrowRight aria-hidden="true" />
-            </Link>
+      <section className={s.studio} id="about">
+        <div className={s.block}>
+          <div className={s.why} data-scroll-reveal="">
+            <Image
+              src="/Image/Services/Renovation.webp"
+              alt="Renovation work beneath a timber balcony and tiled roof"
+              width={900}
+              height={650}
+              sizes="(max-width:800px) 92vw, 490px"
+            />
+            <div>
+              <p className={s.label}>N&M Engineering Services</p>
+              <h2>Planning a build in Kegalle?</h2>
+              {values.map((v) => (
+                <div key={v.title}>
+                  <h3>{v.title}</h3>
+                  <p>{v.description}</p>
+                </div>
+              ))}
+              <Link href="/about">
+                About N&M <LuArrowRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
       <section id="questions" className={s.faq}>
         <div className={s.block}>
-          <div>
+          <div data-scroll-reveal="">
             <p className={s.label}>Before you build</p>
             <h2>Common questions.</h2>
             <a href="#inquiry">
@@ -138,7 +196,7 @@ export default function Home() {
           </div>
           <div>
             {questions.map(([q, a]) => (
-              <details key={q}>
+              <details data-scroll-reveal="" key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>
               </details>
@@ -155,17 +213,22 @@ export default function Home() {
               process.env.RESEND_API_KEY && process.env.INQUIRY_FROM_EMAIL,
             )}
           />
-          <aside>
+          <aside data-scroll-reveal="">
             <Image
-              src="/Image/Home/hero.webp"
+              src="/Image/Services/Plan.webp"
               width={960}
               height={720}
               sizes="(max-width: 800px) 94vw, 480px"
-              alt="Design study of a garden entrance shaded by a balcony"
+              alt="Floor plans and sketchbook on the drafting table"
             />
             <h3>Prefer to talk?</h3>
-            <a href={company.phoneHref}>{company.phone}</a> ·{" "}
-            <a href={company.whatsapp}>WhatsApp ↗</a>
+            <a href={company.phoneHref}>
+              <LuPhone aria-hidden="true" />
+              {company.phone}
+            </a>
+            <a href={company.whatsapp}>
+              WhatsApp <LuArrowUpRight aria-hidden="true" />
+            </a>
             <p>
               <a href={company.map}>{company.address}</a>
             </p>

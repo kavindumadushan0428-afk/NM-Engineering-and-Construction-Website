@@ -16,7 +16,7 @@ export default function InquiryPage({
   return (
     <main id="main-content" tabIndex={-1} className={s.page}>
       <div className={"site-width " + s.layout}>
-        <div className={s.intro}>
+        <div className={s.intro} data-scroll-reveal="">
           <nav aria-label="Breadcrumb" className="breadcrumbs">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
@@ -52,7 +52,7 @@ export default function InquiryPage({
             )}
           />
         </div>
-        <div className={s.details}>
+        <div className={s.details} data-scroll-reveal="">
           <a href={"mailto:" + company.email}>
             <LuMail aria-hidden="true" />
             {company.email}

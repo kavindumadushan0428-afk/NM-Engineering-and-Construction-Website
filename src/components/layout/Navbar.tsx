@@ -55,7 +55,7 @@ export default function Navbar() {
       });
       const id = focused?.id;
       setSection(
-        id === "process" || id === "capabilities"
+        id === "process"
           ? "/#process"
           : id === "inquiry" || id === "questions"
             ? "/contact"

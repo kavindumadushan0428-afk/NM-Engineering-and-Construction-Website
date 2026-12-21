@@ -9,9 +9,11 @@
   --deep-red: #941e22;
   --carbon: #111111;
   --graphite: #242424;
-  --warm: #faf9f7;
+  --warm: #faf9f6;
+  --stone: #f3f0e9;
+  --headline: clamp(2.15rem, 4.15vw, 3.8rem);
   --mist: #f3f4f5;
-  --display: var(--font-display), Georgia, serif;
+  --display: var(--font-body-face), Arial, sans-serif;
   --site-width: min(1160px, 90%);
   --title-size: clamp(1.88rem, 3.25vw, 2.875rem);
   --heading-gap: clamp(26px, 3vw, 42px);
@@ -54,8 +56,8 @@
   --glass-blur: blur(18px);
 
   /* Architectural Component Radii */
-  --radius-card: 8px;
-  --radius-inner: 6px;
+  --radius-card: 16px;
+  --radius-inner: 12px;
   --radius-control: 7px;
 
   /* Standardized Icon System Tokens */
@@ -423,7 +425,7 @@ main:focus {
   gap: 20px;
   min-height: 48px;
   padding: 12px 24px;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -1221,7 +1223,7 @@ main:focus {
   display: flex;
   align-items: center;
   padding: 124px 0 48px;
-  background: #fff;
+  background: var(--warm);
   color: #111;
   border-bottom: 1px solid #00000009;
 }
@@ -3736,7 +3738,8 @@ header.site-header.is-scrolled .nav-shell {
 .site-header .button.nav-cta,
 .button {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
+  border-radius: 999px;
 }
 .site-header .button.nav-cta {
   border-radius: 999px;
@@ -3818,15 +3821,15 @@ main :is(h1, .section-heading),
 .page-hero h1,
 .cta-panel .section-heading {
   font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: -0.047em;
-  line-height: 1.17;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.09;
 }
 main .section-heading {
   font-size: var(--title-size);
 }
 main .page-hero h1 {
-  font-size: clamp(34px, 3.85vw, 58px);
+  font-size: var(--headline);
   overflow-wrap: break-word;
 }
 main .section {
@@ -3843,7 +3846,8 @@ main .contact-grid {
   position: relative;
 }
 .field :is(input, textarea, select) {
-  border-color: #90908d;
+  border-color: #aaa7a0;
+  border-radius: 10px;
   backdrop-filter: none;
   font-size: 16px;
 }
@@ -3915,10 +3919,16 @@ main .contact-grid {
   min-height: 44px;
 }
 .portfolio-page {
+  background: var(--warm);
   padding: clamp(108px, 9vw, 144px) 0 var(--section-space);
 }
+.portfolio-page h1 em {
+  color: var(--brand);
+  font-style: normal;
+}
 .portfolio-page h1 {
-  font-size: clamp(36px, 4.4vw, 64px);
+  text-align: center;
+  font-size: var(--headline);
   margin-bottom: var(--heading-gap);
 }
 .portfolio-page .breadcrumbs {
@@ -4084,4 +4094,14 @@ main .contact-grid {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+.site-header .nav-item {
+  border-radius: 999px;
+  transition: background-color 0.35s var(--ease);
+}
+.site-header .nav-item:has(.nav-link[aria-current]) {
+  background: #bd272b12;
+}
+.site-header .nav-link[aria-current]:after {
+  transform: scaleX(0);
 }

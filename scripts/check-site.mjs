@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 const origin = process.env.QA_ORIGIN || "http://localhost:3001";
+const canonical = process.env.NEXT_PUBLIC_SITE_URL
+  ? new URL(process.env.NEXT_PUBLIC_SITE_URL).origin
+  : null;
 const routes = [
   "/",
   "/about",
@@ -48,11 +51,27 @@ for (const route of routes) {
   assert.match(html, /application\/ld\+json/);
   if (route === "/" || route === "/projects") {
     assert.match(visible, /aria-label="Filter projects by status"/);
-    for (const status of ["Completed", "Ongoing"]) {
-      assert.ok(
-        visible.replace(/<!--.*?-->/gs, "").includes(status + " Projects"),
-      );
-    }
+    const buttons = Array.from(
+      visible.matchAll(
+        /<button\b[^>]*aria-pressed="(?:true|false)"[^>]*>([\s\S]*?)<\/button>/g,
+      ),
+      (match) => match[1].replace(/<[^>]+>/g, "").trim(),
+    );
+    for (const status of ["Completed", "Ongoing"])
+      assert.ok(buttons.includes(status), route + " missing filter " + status);
+  }
+  if (canonical) {
+    const href = visible.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(href, route + " missing canonical");
+    assert.equal(
+      new URL(href).href,
+      new URL(route, canonical).href,
+      route + " canonical",
+    );
+    assert.ok(
+      !visible.includes('content="noindex'),
+      route + " unexpectedly noindexed",
+    );
   }
   assert.equal(res.headers.get("x-content-type-options"), "nosniff");
   for (const match of visible.matchAll(/href="(\/[^"]*)"/g))
@@ -102,6 +121,19 @@ for (const asset of [
   "/Models/nm-house-web.glb",
 ])
   assert.equal((await fetch(origin + asset)).status, 200, asset);
+if (canonical) {
+  const xml = await (await fetch(origin + "/sitemap.xml")).text();
+  for (const route of routes)
+    assert.ok(
+      xml.includes("<loc>" + canonical + route + "</loc>"),
+      route + " missing from sitemap",
+    );
+  assert.ok(
+    (await (await fetch(origin + "/robots.txt")).text()).includes(
+      "Sitemap: " + canonical + "/sitemap.xml",
+    ),
+  );
+}
 fs.mkdirSync("artifacts", { recursive: true });
 fs.writeFileSync(
   "artifacts/route-qa.json",

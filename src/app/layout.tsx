@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Libre_Baskerville } from "next/font/google";
+import { Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -7,19 +7,13 @@ import PageTransition from "@/components/motion/PageTransition";
 import VRComingSoonModal from "@/components/ui/VRComingSoonModal";
 import { company, siteUrl, description } from "@/lib/site";
 import "./globals.css";
-const display = Libre_Baskerville({
-  weight: "700",
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  subsets: ["latin"],
-  display: "swap",
-});
+import "./motion.css";
 const body = Manrope({
   variable: "--font-body-face",
   subsets: ["latin"],
   display: "swap",
 });
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#faf9f6" };
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: { default: company.name, template: "%s | N&M Engineering" },
@@ -57,7 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       : {}),
   };
   return (
-    <html lang="en" className={body.variable + " " + display.variable}>
+    <html lang="en" className={body.variable}>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content

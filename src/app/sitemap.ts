@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     ...services.map((s) => "/services/" + s.slug),
   ].map((path) => ({
-    url: siteUrl + path,
+    url: siteUrl + (path || "/"),
     changeFrequency: "monthly",
     priority: path === "" ? 1 : path.startsWith("/services") ? 0.8 : 0.6,
   }));

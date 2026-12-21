@@ -14,8 +14,8 @@ export default function Services() {
       <PageHero
         eyebrow="Our services"
         title="Engineering services."
-        description="Get help with a single drawing, a cost estimate or a complete set of plans for your home."
-        image="/Image/Services/3D.webp"
+        description="Plan your build with site advice, structural details and a bill of quantities based on your drawings."
+        image="/Image/Services/D&B.webp"
       />
       <ServicesPreview />
       <section className="section dark-section">
