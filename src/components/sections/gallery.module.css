@@ -673,3 +673,52 @@
     }
   }
 }
+.enlarge {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.portrait a {
+  display: block;
+}
+.portrait a:hover {
+  color: var(--brand);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait .frame {
+    transition: transform 0.45s var(--ease);
+    transform-origin: center bottom;
+  }
+  .portrait:hover .frame {
+    transform: perspective(1100px) rotateX(2deg) scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    .portrait .enlarge {
+      animation: unfoldPrint linear both;
+      animation-timeline: view(inline);
+    }
+    @keyframes unfoldPrint {
+      0% {
+        transform: perspective(1100px) rotateY(-14deg) scale(0.92);
+      }
+      25%,
+      75% {
+        transform: perspective(1100px) rotateY(0deg) scale(1);
+      }
+      100% {
+        transform: perspective(1100px) rotateY(14deg) scale(0.92);
+      }
+    }
+  }
+  .portrait:focus-within .enlarge {
+    animation: none;
+  }
+  .frame span svg {
+    transition: rotate 0.45s var(--ease);
+  }
+  .portrait:hover .frame span svg {
+    rotate: 90deg;
+  }
+}

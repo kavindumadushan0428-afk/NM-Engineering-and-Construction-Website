@@ -30,6 +30,9 @@ export default function Footer() {
             <Link href="/projects">Projects</Link>
             <Link href="/services">Services</Link>
             <Link href="/contact">Contact</Link>
+            <Link lang="si" href="/si/house-plans-kegalle">
+              නිවාස සැලසුම් · සිංහල
+            </Link>
             <Link href="/book-consultation">Request a consultation</Link>
           </div>
           <div>

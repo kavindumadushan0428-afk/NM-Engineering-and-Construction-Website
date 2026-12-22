@@ -7,6 +7,7 @@ const canonical = process.env.NEXT_PUBLIC_SITE_URL
 const routes = [
   "/",
   "/about",
+  "/si/house-plans-kegalle",
   "/services",
   "/projects",
   "/contact",

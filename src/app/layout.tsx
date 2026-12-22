@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Image from "next/image";
 import { Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    ...(siteUrl ? { "@id": siteUrl + "/#business", hasMap: company.map } : {}),
     name: company.name,
     description,
     telephone: company.phone,
@@ -37,10 +39,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       streetAddress: "696/2 Kegalle Road",
       postalCode: "71100",
       addressLocality: "Rambukkana",
-      addressRegion: "Kegalle",
+      addressRegion: "Sabaragamuwa Province",
       addressCountry: "LK",
     },
-    areaServed: [{ "@type": "Place", name: "Kegalle and nearby areas" }],
+    areaServed: ["Rambukkana", "Kegalle"],
     sameAs: [company.facebook, company.instagram],
     ...(siteUrl
       ? {
@@ -56,6 +58,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <div className="brand-intro" aria-hidden="true">
+          <div>
+            <Image
+              src="/Image/Logo/nm-logo-web.png"
+              width={420}
+              height={269}
+              alt=""
+              loading="eager"
+              unoptimized
+            />
+          </div>
+        </div>
         <Navbar />
         <PageTransition />
         {children}

@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  ...(process.env.VERCEL_ENV === "production" &&
+  !process.env.NEXT_PUBLIC_SITE_URL
+    ? {
+        env: {
+          NEXT_PUBLIC_SITE_URL:
+            "https://nm-engineering-and-construction-web.vercel.app",
+        },
+      }
+    : {}),
   poweredByHeader: false,
   devIndicators: false,
   images: { formats: ["image/avif", "image/webp"] },

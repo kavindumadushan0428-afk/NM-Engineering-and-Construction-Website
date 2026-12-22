@@ -11,8 +11,9 @@ export async function generateMetadata({ params }: Props) {
   const service = services.find((s) => s.slug === slug);
   return service
     ? pageMetadata(
-        service.title,
-        service.shortDesc + " N&M Engineering Services, Rambukkana, Sri Lanka.",
+        service.searchTitle,
+        service.shortDesc +
+          " Contact N&M in Rambukkana for a consultation in Kegalle.",
         "/services/" + slug,
       )
     : { title: "Service not found" };

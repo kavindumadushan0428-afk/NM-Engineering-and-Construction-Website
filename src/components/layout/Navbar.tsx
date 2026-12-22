@@ -15,7 +15,6 @@ import { FaWhatsapp } from "react-icons/fa6";
 const links = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/#process", label: "Process" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -29,6 +28,7 @@ export default function Navbar() {
     consultation.current?.close();
     chat.current?.hidePopover?.();
   }, [pathname]);
+  const nav = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [section, setSection] = useState("/");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -56,7 +56,7 @@ export default function Navbar() {
       const id = focused?.id;
       setSection(
         id === "process"
-          ? "/#process"
+          ? "/"
           : id === "inquiry" || id === "questions"
             ? "/contact"
             : id
@@ -140,6 +140,24 @@ export default function Navbar() {
     }
   };
 
+  useEffect(() => {
+    const bar = nav.current;
+    if (!bar) return;
+    const align = () => {
+      const item = bar.querySelector<HTMLElement>(
+        ".nav-link[aria-current]",
+      )?.parentElement;
+      bar.style.setProperty(
+        "--marker-position",
+        (item?.offsetLeft ?? 0) + "px",
+      );
+      bar.style.setProperty("--marker-width", (item?.offsetWidth ?? 0) + "px");
+    };
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [section, pathname]);
   const active = (href: string) =>
     pathname === "/"
       ? href === section
@@ -173,7 +191,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="desktop-nav">
+          <div ref={nav} className="desktop-nav">
             {links.map((link) => (
               <div
                 key={link.href}
@@ -246,7 +264,15 @@ export default function Navbar() {
                             handleNavClick(e, "/services/" + s.slug)
                           }
                         >
-                          {s.title}
+                          <Image
+                            src={s.image}
+                            alt=""
+                            width={76}
+                            height={58}
+                            sizes="76px"
+                          />
+                          <span>{s.title}</span>
+                          <Arrow size={15} diagonal />
                         </Link>
                       ))}
                     </div>
@@ -340,17 +366,6 @@ export default function Navbar() {
                 )}
               </Link>
             ))}
-            <Link
-              href="/book-consultation"
-              className="mobile-nav-link"
-              aria-current={active("/book-consultation") ? "page" : undefined}
-              onClick={(e) => handleNavClick(e, "/book-consultation")}
-            >
-              <span>Book consultation</span>
-              {active("/book-consultation") && (
-                <span className="mobile-active-dot" aria-hidden="true" />
-              )}
-            </Link>
           </nav>
           <a href={company.phoneHref} className="mobile-menu-cta">
             Call {company.phone} <Arrow diagonal size={14} />

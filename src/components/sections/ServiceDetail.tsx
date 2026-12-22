@@ -27,6 +27,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                   description: service.shortDesc,
                   url: `${siteUrl}/services/${slug}`,
                   provider: {
+                    "@id": siteUrl + "/#business",
                     "@type": "LocalBusiness",
                     name: company.name,
                     url: siteUrl,
@@ -48,6 +49,12 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                     {
                       "@type": "ListItem",
                       position: 2,
+                      name: "Services",
+                      item: siteUrl + "/services",
+                    },
+                    {
+                      "@type": "ListItem",
+                      position: 3,
                       name: service.title,
                       item: `${siteUrl}/services/${slug}`,
                     },
@@ -72,7 +79,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                 <div className="service-icon-wrap">
                   <ServiceIcon slug={slug} size={22} />
                 </div>
-                <p className="eyebrow mb-0">0{service.id} / The approach</p>
+                <p className="eyebrow mb-0">The approach</p>
               </div>
               <h2 className="section-heading">What to expect.</h2>
             </Reveal>
@@ -87,6 +94,10 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                   </div>
                 ))}
               </div>
+              <p className="body-copy mt-4">
+                Based in Rambukkana, we offer site consultations in Kegalle and
+                nearby areas. Share your site location when you request a visit.
+              </p>
               <div className="mt-8">
                 <Link
                   href={`/book-consultation?service=${service.slug}`}

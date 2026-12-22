@@ -29,13 +29,7 @@ export default function PortfolioCatalog({
 }: {
   preview?: boolean;
 }) {
-  const [status, setStatus] = useState<ProjectStatus | "All">(() =>
-    preview
-      ? "All"
-      : (projectStatuses.find((name) =>
-          projects.some((p) => p.status === name),
-        ) ?? "Completed"),
-  );
+  const [status, setStatus] = useState<ProjectStatus | "All">("All");
   const filters = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const bar = filters.current!;
@@ -88,15 +82,13 @@ export default function PortfolioCatalog({
         role="group"
         aria-label="Filter projects by status"
       >
-        {preview && (
-          <button
-            type="button"
-            aria-pressed={status === "All"}
-            onClick={() => changeStatus("All")}
-          >
-            All
-          </button>
-        )}
+        <button
+          type="button"
+          aria-pressed={status === "All"}
+          onClick={() => changeStatus("All")}
+        >
+          All
+        </button>
         {projectStatuses.map((name) => {
           const Icon = name === "Completed" ? LuCircleCheck : LuHardHat;
           return (
@@ -114,7 +106,7 @@ export default function PortfolioCatalog({
       </div>
       {matching.some((project) => project.sample) && (
         <p className={s.notice}>
-          Sample designs shown while project photos are being prepared.
+          Design studies only. Both status filters show sample projects.
         </p>
       )}
       <div role="status" className={matching.length ? "sr-only" : s.notice}>
@@ -124,9 +116,7 @@ export default function PortfolioCatalog({
             ? "Photos and details of completed projects are coming soon."
             : "Site photos and progress updates are coming soon."}
       </div>
-      {matching.length > 0 && (
-        <Gallery key={status} list={matching} preview={preview} />
-      )}
+      {matching.length > 0 && <Gallery key={status} list={matching} preview />}
       {((!preview && projects.some((project) => !project.sample)) ||
         projects.length === 0) && <Illustrations preview={preview} />}
     </>
@@ -518,7 +508,15 @@ function Gallery({ list, preview }: { list: GalleryItem[]; preview: boolean }) {
               {"location" in current && current.location && (
                 <strong>{current.location} · </strong>
               )}
-              {current.description}
+              {current.description}{" "}
+              {"status" in current && (
+                <Link
+                  href={"/projects/" + current.id}
+                  onClick={() => dialog.current?.close()}
+                >
+                  View details ↗
+                </Link>
+              )}
             </p>
             <Link
               href={"/book-consultation?service=" + current.service}
@@ -595,34 +593,42 @@ function ProjectStrip({
         onKeyDown={(e) => {
           if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
           e.preventDefault();
-          const target = e.target as HTMLElement;
+          const target = (e.target as HTMLElement).closest("article");
+          if (!target) return;
           const sibling =
             e.key === "ArrowRight"
               ? target.nextElementSibling
               : target.previousElementSibling;
-          if (sibling instanceof HTMLButtonElement) sibling.focus();
+          sibling?.querySelector("button")?.focus();
         }}
       >
         {list.map((item, i) => (
-          <button
-            key={item.id}
-            className={s.portrait}
-            aria-label={"Enlarge " + item.title}
-            onClick={(e) => onOpen(i, e.currentTarget)}
-          >
-            <span className={s.frame}>
-              <Image
-                fill
-                src={item.image}
-                alt={item.alt}
-                sizes="(max-width:600px) 150vw, (max-width:960px) 80vw, 760px"
-                draggable={false}
-              />
-              <span>
-                <LuExpand aria-hidden="true" />
+          <article key={item.id} className={s.portrait}>
+            <button
+              className={s.enlarge}
+              aria-label={"Enlarge " + item.title}
+              onClick={(e) => onOpen(i, e.currentTarget)}
+            >
+              <span className={s.frame}>
+                <Image
+                  fill
+                  src={item.image}
+                  alt={item.alt}
+                  sizes="(max-width:600px) 150vw, (max-width:960px) 80vw, 760px"
+                  draggable={false}
+                />
+                <span>
+                  <LuExpand aria-hidden="true" />
+                </span>
               </span>
-            </span>
-            <strong>{item.title}</strong>
+            </button>
+            {"status" in item ? (
+              <Link href={"/projects/" + item.id}>
+                <strong>{item.title} ↗</strong>
+              </Link>
+            ) : (
+              <strong>{item.title}</strong>
+            )}
             <small>
               {"sample" in item && item.sample
                 ? "Design study"
@@ -631,7 +637,14 @@ function ProjectStrip({
                   : "Illustration"}{" "}
               · {item.service.replaceAll("-", " ")}
             </small>
-          </button>
+            {"status" in item && !item.sample && (
+              <small>
+                {[item.location, item.area, item.year, item.storeys]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </small>
+            )}
+          </article>
         ))}
       </div>
       <button

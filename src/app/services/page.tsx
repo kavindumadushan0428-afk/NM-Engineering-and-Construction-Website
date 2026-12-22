@@ -4,7 +4,7 @@ import CTASection from "@/components/sections/CTASection";
 import Container from "@/components/ui/Container";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
-  "Engineering services in Rambukkana",
+  "Construction Planning & Engineering in Kegalle",
   "Explore architectural design, structural drawings, quantity surveying, consultancy, landscaping and interiors in Kegalle, Sri Lanka.",
   "/services",
 );
@@ -23,14 +23,14 @@ export default function Services() {
           <div className="studio-grid">
             <div>
               <p className="eyebrow">Where we work</p>
-              <h2 className="section-heading">
-                Close to your project.
-                <br />
-                Wherever you are.
-              </h2>
+              <h2 className="section-heading">Planning a build in Kegalle?</h2>
             </div>
             <div className="body-copy">
-              <p>On-site consultations in Kegalle and nearby areas.</p>
+              <p>
+                Our team visits sites in Kegalle and nearby areas from our
+                office on Kegalle Road, Rambukkana. Share the site location,
+                survey plan and photographs so we can prepare for your visit.
+              </p>
               <p className="mt-5">
                 Online planning, BOQ discussions and design consultations are
                 available island-wide. Tell us about your site and we’ll help

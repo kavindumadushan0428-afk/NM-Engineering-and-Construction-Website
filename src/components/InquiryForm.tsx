@@ -217,7 +217,12 @@ export default function InquiryForm({
                 {contactFields}
                 <div className="field wide">
                   <label htmlFor="method">Preferred contact method *</label>
-                  <select id="method" name="method" required defaultValue="">
+                  <select
+                    id="method"
+                    name="method"
+                    required
+                    defaultValue="Phone call"
+                  >
                     <option value="">Choose a method</option>
                     {contactMethods.map((method) => (
                       <option key={method}>{method}</option>
@@ -252,15 +257,13 @@ export default function InquiryForm({
                 ? "Location, budget & meeting time"
                 : kind === "vr"
                   ? "Phone & service"
-                  : "Phone, service & location"}{" "}
+                  : "Phone, service, location & budget"}{" "}
               (optional)
             </summary>
             <div className="form-grid">
               {kind !== "consultation" && contactFields}
               {kind !== "vr" && (
-                <div
-                  className={kind === "consultation" ? "field" : "field wide"}
-                >
+                <div className="field">
                   <label htmlFor="location">Project location</label>
                   <input
                     id="location"
@@ -270,17 +273,20 @@ export default function InquiryForm({
                   />
                 </div>
               )}
+              {kind !== "vr" && (
+                <div className="field">
+                  <label htmlFor="budget">Indicative budget (LKR)</label>
+                  <input
+                    id="budget"
+                    name="budget"
+                    maxLength={100}
+                    placeholder="Optional / to discuss"
+                  />
+                </div>
+              )}
               {kind === "consultation" && (
                 <>
-                  <div className="field">
-                    <label htmlFor="budget">Indicative budget (LKR)</label>
-                    <input
-                      id="budget"
-                      name="budget"
-                      maxLength={100}
-                      placeholder="Optional / to discuss"
-                    />
-                  </div>
+                  {" "}
                   <div className="field">
                     <label htmlFor="date">Preferred date</label>
                     <input id="date" name="date" type="date" />
@@ -305,7 +311,7 @@ export default function InquiryForm({
               ? "Sending your inquiry…"
               : emailEnabled
                 ? "Send inquiry"
-                : "Prepare inquiry"}
+                : "Continue to WhatsApp or email"}
             <Arrow size={16} />
           </button>
         </fieldset>

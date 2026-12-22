@@ -66,6 +66,7 @@ export const services = [
   {
     id: 1,
     slug: "architectural-design",
+    searchTitle: "House Plans & Architectural Design in Kegalle",
     title: "Architectural Design",
     image: "/Image/Projects/project-3.webp",
     alt: "Tropical house with deep eaves and shaded balconies",
@@ -84,6 +85,7 @@ export const services = [
   {
     id: 2,
     slug: "structural-drawings",
+    searchTitle: "Structural Drawings for Buildings in Kegalle",
     title: "Structural Drawings",
     image: "/Image/Services/Plan.webp",
     alt: "Drawing set and measuring tools spread across a drafting table",
@@ -102,6 +104,7 @@ export const services = [
   {
     id: 3,
     slug: "quantity-surveying",
+    searchTitle: "BOQ & Construction Cost Estimates in Kegalle",
     title: "Quantity Surveying",
     image: "/Image/Services/BOQ.webp",
     alt: "Cost estimates, drawings and calculator on a work table",
@@ -121,6 +124,7 @@ export const services = [
   {
     id: 4,
     slug: "engineering-consultancy",
+    searchTitle: "Construction & Site Consultations in Kegalle",
     title: "Engineering Consultancy",
     image: "/Image/Services/D&B.webp",
     alt: "Two people reviewing construction on the upper floor of a concrete frame",
@@ -140,6 +144,7 @@ export const services = [
   {
     id: 5,
     slug: "landscaping",
+    searchTitle: "Garden & Landscape Design in Kegalle",
     title: "Landscaping",
     image: "/Image/Services/Landscaping.webp",
     alt: "Tropical planting beside a garden path and terrace",
@@ -159,6 +164,7 @@ export const services = [
   {
     id: 6,
     slug: "interior-design",
+    searchTitle: "Home Interior Design in Kegalle",
     title: "Interior Design",
     image: "/Image/Concepts/living.webp",
     alt: "Light-filled living room with timber ceiling and courtyard views",

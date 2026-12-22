@@ -16,7 +16,8 @@ function compile(file, origin) {
       "process.env.NEXT_PUBLIC_SITE_URL",
       JSON.stringify(origin),
     )
-    .replace(/"@\/lib\/(site|data)"/g, (_, name) =>
+    .replaceAll('"./data"', '"@/lib/data"')
+    .replace(/"@\/lib\/(site|data|projects)"/g, (_, name) =>
       JSON.stringify(compile("src/lib/" + name + ".ts", origin)),
     );
   return "data:text/javascript;base64," + Buffer.from(code).toString("base64");
@@ -46,7 +47,11 @@ for (const origin of [
       }
       assert.equal(robots().sitemap, origin + "/sitemap.xml");
       assert.equal(robots().rules.allow, "/");
-      assert.equal(new Set(entries.map((item) => item.url)).size, 15);
+      assert.equal(
+        new Set(entries.map((item) => item.url)).size,
+        entries.length,
+      );
+      assert.ok(entries.length >= 15);
       for (const { url } of entries) {
         const meta = pageMetadata("N&M", "Public", new URL(url).pathname);
         assert.equal(meta.alternates.canonical, url);

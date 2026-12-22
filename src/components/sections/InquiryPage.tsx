@@ -3,6 +3,7 @@ import { LuArrowUpRight, LuMail, LuPhone, LuMapPin } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa6";
 import InquiryForm from "@/components/InquiryForm";
 import SocialLinks from "@/components/ui/SocialLinks";
+import { studio } from "@/lib/studio";
 import { company } from "@/lib/site";
 import s from "./inquiry.module.css";
 
@@ -41,7 +42,10 @@ export default function InquiryPage({
             </a>
           </div>
         </div>
-        <div className={s.form}>
+        <div
+          className={s.form}
+          id={consultation ? "consultation-form" : undefined}
+        >
           <InquiryForm
             key={service}
             initialService={service}
@@ -66,6 +70,7 @@ export default function InquiryPage({
               </strong>
             </span>
           </a>
+          {studio.hours && <p className="body-copy">{studio.hours}</p>}
           {consultation && (
             <p className="body-copy">
               You can bring a survey plan, site photos or a list of rooms. A

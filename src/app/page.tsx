@@ -12,6 +12,13 @@ import {
   LuClipboardList,
   LuFileCheck2,
 } from "react-icons/lu";
+import {
+  Credentials,
+  SiteProgress,
+  People,
+} from "@/components/sections/Studio";
+import { studio } from "@/lib/studio";
+import StartProject from "@/components/ui/StartProject";
 import InquiryForm from "@/components/InquiryForm";
 import Elevation from "@/components/sections/Elevation";
 import HeroViews from "@/components/sections/HeroViews";
@@ -23,7 +30,7 @@ import s from "./home.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata(
-  "Architectural Design & Engineering in Rambukkana",
+  "House Plans & Construction Consultancy in Kegalle",
   description,
   "/",
 );
@@ -56,6 +63,10 @@ const questions = [
     "Yes. Send us a brief description of your project and tell us which drawings are available. We’ll explain what else we need to measure the work.",
   ],
   [
+    "Can you compare builders’ quotes for my house?",
+    "Yes. Send the same drawings and finishes to each builder, then share their quotes with us. We can compare quantities and flag differences in what each price includes.",
+  ],
+  [
     "How do I get a quote?",
     "Tell us where the site is and what you need help with. We’ll discuss the drawings, site visits and deliverables before quoting a fee.",
   ],
@@ -67,20 +78,26 @@ export default function Home() {
         <div className={s.panel}>
           <HeroViews />
           <div data-hero-copy="">
-            <div className={s.location}>N&M Engineering Services</div>
+            <div className={s.location}>
+              N&M Engineering Services · Kegalle, Sri Lanka
+            </div>
             <h1>
-              <span>Architectural</span> <em>Design</em>
+              <span>
+                <span>Designed</span> <span>with</span> <span>purpose.</span>
+              </span>{" "}
+              <em>
+                <span>Engineered</span> <span>with</span>{" "}
+                <span>precision.</span>
+              </em>
             </h1>
             <p>
-              Construction drawings, site consultations and cost estimates for
-              your build in Sri Lanka.
+              House plans, structural drawings and cost estimates from our team
+              in Rambukkana.
             </p>
             <div className={s.heroActions}>
-              <a href="#inquiry">
-                Discuss your build <LuArrowUpRight aria-hidden="true" />
-              </a>
+              <StartProject />
               <a href="#projects">
-                View projects <LuArrowRight aria-hidden="true" />
+                Explore our work <LuArrowRight aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -97,6 +114,7 @@ export default function Home() {
           ))}
         </div>
       </nav>
+      <Credentials />
       <section className={s.block} id="services">
         <div className={s.intro} data-scroll-reveal="">
           <h2>
@@ -107,6 +125,20 @@ export default function Home() {
           </p>
         </div>
         <ServiceDeck />
+      </section>
+      <section className={s.projects} id="projects">
+        <div className={s.block}>
+          <div data-scroll-reveal="">
+            <h2>
+              Featured <em>projects.</em>
+            </h2>
+            <p>Explore homes, extensions and outdoor spaces.</p>
+          </div>
+          <PortfolioCatalog preview />
+          <Link data-scroll-reveal="" href="/projects">
+            View all projects <LuArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </section>
       <section
         id="process"
@@ -142,23 +174,7 @@ export default function Home() {
           </ol>
         </div>
       </section>
-      <section className={s.projects} id="projects">
-        <div className={s.block}>
-          <div data-scroll-reveal="">
-            <h2>
-              Our <em>projects.</em>
-            </h2>
-            <p>
-              Explore design studies for new homes, extensions and outdoor
-              spaces.
-            </p>
-          </div>
-          <PortfolioCatalog preview />
-          <Link data-scroll-reveal="" href="/projects">
-            View all projects <LuArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <SiteProgress />
       <section className={s.studio} id="about">
         <div className={s.block}>
           <div className={s.why} data-scroll-reveal="">
@@ -169,7 +185,7 @@ export default function Home() {
               height={650}
               sizes="(max-width:800px) 92vw, 490px"
             />
-            <div>
+            <div data-sequence="">
               <p className={s.label}>N&M Engineering Services</p>
               <h2>Planning a build in Kegalle?</h2>
               {values.map((v) => (
@@ -185,6 +201,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <People />
       <section id="questions" className={s.faq}>
         <div className={s.block}>
           <div data-scroll-reveal="">
@@ -222,6 +239,7 @@ export default function Home() {
               alt="Floor plans and sketchbook on the drafting table"
             />
             <h3>Prefer to talk?</h3>
+            {studio.hours && <p>{studio.hours}</p>}
             <a href={company.phoneHref}>
               <LuPhone aria-hidden="true" />
               {company.phone}

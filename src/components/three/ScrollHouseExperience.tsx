@@ -1,5 +1,6 @@
 "use client";
 import { Component, useState, type ReactNode } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Arrow from "@/components/ui/Arrow";
@@ -23,9 +24,9 @@ class SceneBoundary extends Component<
     return this.state.failed ? (
       <div className="p-8">
         <p>The interactive model could not load on this device.</p>
-        <a href="/projects" className="text-link">
+        <Link href="/projects" className="text-link">
           Explore project images <Arrow size={14} />
-        </a>
+        </Link>
       </div>
     ) : (
       this.props.children

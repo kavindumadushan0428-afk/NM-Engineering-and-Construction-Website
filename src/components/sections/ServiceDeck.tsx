@@ -1,22 +1,34 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { LuArrowUpRight, LuPlus } from "react-icons/lu";
 import { services } from "@/lib/data";
 import ServiceIcon from "../ui/ServiceIcon";
 import s from "./deck.module.css";
 
 export default function ServiceDeck() {
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const [collapsed, collapse] = useState(false);
+  useEffect(() => {
+    const desktop = matchMedia("(min-width:961px)");
+    const restore = () => {
+      if (desktop.matches) collapse(false);
+    };
+    desktop.addEventListener("change", restore);
+    return () => desktop.removeEventListener("change", restore);
+  }, []);
   const [active, setActive] = useState(0);
   return (
     <div className={s.deck} data-scroll-reveal="">
       {services.map((service, index) => {
-        const open = active === index;
+        const open = active === index && !collapsed;
         return (
           <article
             key={service.slug}
             data-open={open}
+            onPointerLeave={() => window.clearTimeout(timer.current)}
             onPointerEnter={(event) => {
               if (
                 event.pointerType === "mouse" &&
@@ -25,18 +37,26 @@ export default function ServiceDeck() {
                   ":focus-visible",
                 )
               )
-                setActive(index);
+                timer.current = window.setTimeout(() => setActive(index), 180);
             }}
           >
             <h3>
               <button
                 type="button"
                 aria-expanded={open}
-                aria-disabled={open}
-                tabIndex={open ? -1 : 0}
                 aria-controls={service.slug}
                 onClick={(event) => {
-                  if (open) return;
+                  window.clearTimeout(timer.current);
+                  if (open) {
+                    if (matchMedia("(max-width:960px)").matches) collapse(true);
+                    else
+                      event.currentTarget
+                        .closest("article")
+                        ?.querySelector("a")
+                        ?.focus();
+                    return;
+                  }
+                  collapse(false);
                   const card = event.currentTarget.closest("article");
                   setActive(index);
                   if (matchMedia("(max-width:960px)").matches) {
@@ -74,9 +94,6 @@ export default function ServiceDeck() {
                 />
               </div>
               <div className={s.copy}>
-                <small>
-                  Service　0{index + 1} / 0{services.length}
-                </small>
                 <strong>{service.title}</strong>
                 <p>{service.shortDesc}</p>
                 <Link

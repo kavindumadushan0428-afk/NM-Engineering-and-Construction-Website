@@ -98,11 +98,65 @@ export default function CinematicScroll() {
             };
             main.addEventListener("focusin", revealFocused);
 
+            main
+              .querySelectorAll<HTMLElement>("[data-count]")
+              .forEach((node) => {
+                const total = Number(node.dataset.count);
+                const counter = { value: 0 };
+                gsap.to(counter, {
+                  value: total,
+                  duration: 1.1,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: node,
+                    start: "top 93%",
+                    once: true,
+                  },
+                  onUpdate() {
+                    node.textContent = String(Math.round(counter.value));
+                  },
+                });
+              });
+            main
+              .querySelectorAll<HTMLElement>("[data-sequence]")
+              .forEach((group) => {
+                const items = group.querySelectorAll(":scope > *");
+                gsap.from(items, {
+                  y: desktop ? 26 : 12,
+                  opacity: 0,
+                  duration: 0.67,
+                  stagger: 0.085,
+                  ease: "power3.out",
+                  clearProps: "opacity,transform",
+                  scrollTrigger: {
+                    trigger: group,
+                    start: "top 96%",
+                    once: true,
+                  },
+                });
+              });
             let resize: ResizeObserver | undefined;
             const hero = main.querySelector<HTMLElement>(
               "[data-architecture-hero]",
             );
             if (hero) {
+              const panel = hero.firstElementChild;
+              if (panel && desktop) {
+                gsap.fromTo(
+                  panel,
+                  { clipPath: "inset(0% 0% 0% round 0px)" },
+                  {
+                    clipPath: "inset(0% 4% 3% round 28px)",
+                    ease: "none",
+                    scrollTrigger: {
+                      trigger: hero,
+                      start: "top top",
+                      end: "65% top",
+                      scrub: 0.45,
+                    },
+                  },
+                );
+              }
               const panorama = hero.querySelectorAll("[data-panorama]");
               const copy = hero.querySelectorAll("[data-hero-copy]");
               const heroParallax = gsap.timeline({

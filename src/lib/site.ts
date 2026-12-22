@@ -17,7 +17,7 @@ export const siteUrl = configuredUrl
   ? new URL(configuredUrl).origin
   : undefined;
 export const description =
-  "N&M Engineering Services in Rambukkana, Sri Lanka offers architectural design, structural drawings, quantity surveying, engineering consultancy, landscaping and interior design.";
+  "Planning a build in Kegalle? Get house plans, structural drawings and a bill of quantities (BOQ) from N&M Engineering Services in Rambukkana. Book a site visit.";
 export function pageMetadata(
   title: string,
   description: string,
@@ -31,7 +31,7 @@ export function pageMetadata(
       title: title + " | " + company.shortName,
       description,
       type: "website",
-      locale: "en_LK",
+      locale: path === "/si/house-plans-kegalle" ? "si_LK" : "en_LK",
       siteName: company.name,
       ...(siteUrl
         ? {

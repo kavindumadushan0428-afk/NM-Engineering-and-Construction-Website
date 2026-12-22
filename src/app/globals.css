@@ -1821,24 +1821,19 @@ main:focus {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-}
-.page-curtain::before {
-  background: url("/Image/architectural-study.svg") repeat 0 0 / 880px 600px;
-}
-.page-curtain {
   z-index: 48;
-  background: var(--warm);
-  border-left: 2px solid var(--brand);
-  transform: translate3d(101%, 0, 0);
+  display: flex;
+  overflow: hidden;
 }
-.page-curtain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.17;
+.page-curtain span {
+  flex: 1;
+  transform: translateY(101%);
+  background:
+    linear-gradient(#f6f3ede0, #f6f3ede0),
+    url("/Image/architectural-study.svg") repeat 0 0/880px 600px,
+    var(--warm);
+  border-bottom: 3px solid var(--brand);
+  box-shadow: 1px 0 var(--warm);
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
   .page-curtain {
@@ -4104,4 +4099,221 @@ main .contact-grid {
 }
 .site-header .nav-link[aria-current]:after {
   transform: scaleX(0);
+}
+@media (min-width: 1024px) {
+  .site-header .desktop-nav {
+    position: relative;
+    isolation: isolate;
+  }
+  .desktop-nav:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    border-radius: 40px;
+    background: #bd272b12;
+    width: var(--marker-width, 0);
+    transform: translateX(var(--marker-position, 0px));
+    transition:
+      width 0.32s var(--ease),
+      transform 0.42s var(--ease);
+  }
+  .site-header .nav-item:has(.nav-link[aria-current]) {
+    background: transparent;
+  }
+  .site-header .brand-mark {
+    width: 62px;
+    height: 34px;
+  }
+  header.site-header .nav-shell {
+    transition:
+      height 0.35s var(--ease),
+      background-color 0.3s,
+      min-height 0.35s var(--ease);
+  }
+  header.site-header.is-scrolled .nav-shell {
+    height: 56px;
+    min-height: 56px;
+  }
+  .site-header .service-menu {
+    width: min(660px, 68vw);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+    gap: 4px;
+    left: 85%;
+  }
+  .service-menu a {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 10px;
+  }
+  .service-menu a img {
+    width: 74px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .service-menu a svg {
+    margin-left: auto;
+    flex: none;
+  }
+}
+@media (max-width: 440px) {
+  header.site-header .nav-shell {
+    padding-inline: 12px 6px;
+  }
+  .site-header .nav-actions {
+    gap: 5px;
+  }
+  .site-header .brand-mark {
+    width: 46px;
+  }
+}
+
+.booking-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-left: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .booking-dot::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    animation: bookingPulse 3.4s ease-out infinite;
+  }
+  @keyframes bookingPulse {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    8% {
+      opacity: 0.85;
+    }
+    48%,
+    100% {
+      transform: scale(2.3);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 420px) {
+  .site-header .nav-cta .arrow {
+    display: none;
+  }
+  .site-header .nav-actions .nav-cta.button {
+    font-size: 12px;
+    gap: 6px;
+    padding-inline: 9px;
+  }
+}
+
+/* Only the root layout mounts this on a full document load. */
+.brand-intro {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .brand-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    background: #faf9f6;
+    animation: intro-lift 1.55s cubic-bezier(0.76, 0, 0.22, 1) forwards;
+  }
+  .brand-intro > div {
+    width: clamp(144px, 17vw, 220px);
+    position: relative;
+  }
+  .brand-intro img {
+    width: 100%;
+    height: auto;
+    animation: intro-mark 1.38s cubic-bezier(0.22, 0.72, 0.2, 1) both;
+  }
+  .brand-intro > div::before,
+  .brand-intro > div::after {
+    content: "";
+    position: absolute;
+    inset: -16% -12%;
+    background:
+      linear-gradient(#32281b26 1px, transparent 1px) top left / 100% 100%,
+      linear-gradient(to top, #32281b26 1px, transparent 1px);
+    animation: intro-guides 1.18s var(--ease) both;
+  }
+  .brand-intro > div::after {
+    inset: -30% -6%;
+    background:
+      linear-gradient(90deg, #32281b26 1px, transparent 1px),
+      linear-gradient(to left, #32281b26 1px, transparent 1px);
+    animation-delay: 70ms;
+  }
+  @keyframes intro-guides {
+    from {
+      opacity: 0;
+      transform: scale(0.65);
+    }
+    35%,
+    65% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+  }
+  @keyframes intro-mark {
+    0% {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      transform: translateY(10px);
+    }
+    12% {
+      opacity: 1;
+    }
+    53%,
+    76% {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      clip-path: inset(0);
+      transform: translateY(-15px);
+    }
+  }
+  @keyframes intro-lift {
+    0%,
+    65% {
+      clip-path: inset(0);
+      visibility: visible;
+    }
+    100% {
+      clip-path: inset(0 0 100%);
+      visibility: hidden;
+    }
+  }
+  body:focus-within .brand-intro {
+    display: none;
+  }
+}
+
+.local-guide :is(h1, h2, p, a):lang(si) {
+  letter-spacing: normal;
+  line-height: 1.85;
+}
+.local-guide h1:lang(si) {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.5;
 }

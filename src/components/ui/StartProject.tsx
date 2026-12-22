@@ -23,7 +23,10 @@ export default function StartProject({
         }
       }}
     >
-      Start a project <Arrow diagonal />
+      {className === "nav-cta" && (
+        <span className="booking-dot" aria-hidden="true" />
+      )}
+      Book consultation <Arrow diagonal />
     </Link>
   );
 }
